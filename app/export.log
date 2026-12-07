@@ -2,7 +2,7 @@
 Using (experimental) base path: /app
 Starting Metro Bundler
 
-Web Bundled 28751ms index.ts (879 modules)
+Web Bundled 42656ms index.ts (880 modules)
 
 › Assets (217):
 assets/building/floor.d8537b64a6742fb306eec02e5fda3b68.png (542KB)
@@ -123,13 +123,13 @@ assets/icons/status_walk.3a2d03fd0bcd988c787b6d74d738d408.png (15KB)
 assets/icons/status_work.bcd05bddf9974f0ad455950f5fa5aa1d.png (17KB)
 assets/scene/room_nekashitsuke.6af1be3ddc478534b708eb4dbd5db96a.png (3.6MB)
 assets/scene/room_yofukashi.7db4b07bb5ac427a2de6f951be18ed97.png (3.5MB)
-assets/sounds/brown.8eb0cd31ccf711638f5f4a7b080e3223.wav (1.3MB)
-assets/sounds/fire.b9384fb3f7a16a3151dbf159aa832251.wav (1.3MB)
-assets/sounds/musicbox.523dc472931e5f76bfd03599cbde5340.wav (1.5MB)
-assets/sounds/noise.9333ca6bbc7639ec423b9bb314880751.wav (1.3MB)
-assets/sounds/rain.88049083a2feb222ad7f7434a49f9289.wav (1.3MB)
-assets/sounds/wave.df3a405b6953009f25ba11462986dd2c.wav (1.3MB)
-assets/sounds/womb.b0c0c4038b258450fa27280846992a59.wav (1.3MB)
+assets/sounds/brown.a5516ec3f5c126115d90ca7d9901ec23.m4a (341KB)
+assets/sounds/fire.a69cc71e06c87dc9f5e9d32c86bcde4c.m4a (309KB)
+assets/sounds/musicbox.c56ebdf80a85e71f94cd72ca306b1ce4.m4a (322KB)
+assets/sounds/noise.07dd54f32b130de1de087ef15936539b.m4a (394KB)
+assets/sounds/rain.32846b69480afecc7b2d16bf029a4fef.m4a (418KB)
+assets/sounds/wave.b3b7151a1b2f5d5db8f4949b0f242b15.m4a (430KB)
+assets/sounds/womb.f72fd09f39b95227144fa1d754f8b3e0.m4a (285KB)
 assets/ui/home_nav/icon_kazaru.cea33af10543fabc4080cdd16cef8aa4.png (195KB)
 assets/ui/home_nav/icon_omise.fe93b4cc03e0703b83eb1549c9af051f.png (184KB)
 assets/ui/home_nav/icon_zukan.aa78024a1855dc4b6966b8aa1bac69c9.png (139KB)
@@ -224,7 +224,7 @@ node_modules/@expo-google-fonts/zen-maru-gothic/700Bold/ZenMaruGothic_700Bold.9f
 node_modules/@expo-google-fonts/zen-maru-gothic/900Black/ZenMaruGothic_900Black.0644b76f5bac60c2cf15c0b51a9148bb.ttf (3.7MB)
 
 › web bundles (1):
-_expo/static/js/web/index-3f138c078f9fb25bb8c036a1f7f0fa3c.js (3.6MB)
+_expo/static/js/web/index-c9ecbb69b3d15ab1614bc5f341641d19.js (3.6MB)
 
 › Files (3):
 favicon.ico (15KB)
