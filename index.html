@@ -4,119 +4,438 @@
 <meta name="apple-itunes-app" content="app-id=6835479495">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>よなかま｜夜の団地で、灯りをともそう</title>
-<meta name="description" content="夜中の授乳や寝かしつけ。同じ時間に起きている人の窓に明かりがつく、夜の団地アプリ。チャットはなし、窓をタップして「おつかれ」を送り合うだけ。匿名・無料。">
-<meta property="og:title" content="よなかま｜夜の団地で、灯りをともそう">
+<title>よなかま｜夜中の授乳、ひとりじゃない</title>
+<meta name="description" content="夜中の授乳や夜泣き、寝かしつけ。同じ時間に起きている人の窓に明かりがつく、夜の団地アプリ。チャットはなし、窓をタップして「おつかれ」を送り合うだけ。匿名・無料。">
+<meta property="og:title" content="よなかま｜夜中の授乳、ひとりじゃない">
 <meta property="og:description" content="夜中の授乳や寝かしつけ。同じ時間に起きている人の窓に、明かりがつく。チャットなし・匿名・無料。">
 <meta property="og:image" content="https://yonakama.jp/og.png">
 <meta property="og:url" content="https://yonakama.jp/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1020">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-  :root { --bg:#0d1020; --panel:#171b33; --panel2:#1f2442; --text:#e8e4d8; --sub:#9a98a8; --lamp:#f2c46d; --moon:#f5e9c4; --accent:#8fa3ff; }
-  * { box-sizing: border-box; }
-  body { margin:0; background: radial-gradient(ellipse at 30% 0%, #1e2655 0%, var(--bg) 60%) fixed; color:var(--text);
-         font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.8; }
-  .stars { position:fixed; inset:0; pointer-events:none;
-    background-image: radial-gradient(1.5px 1.5px at 10% 20%, #f5e9c4 50%, transparent 51%), radial-gradient(1px 1px at 80% 10%, #f5e9c4 50%, transparent 51%),
-      radial-gradient(1px 1px at 60% 40%, #f5e9c4aa 50%, transparent 51%), radial-gradient(1.5px 1.5px at 90% 70%, #f5e9c4 50%, transparent 51%),
-      radial-gradient(1px 1px at 25% 80%, #f5e9c4aa 50%, transparent 51%), radial-gradient(1px 1px at 45% 15%, #f5e9c4 50%, transparent 51%); }
-  main { max-width: 760px; margin: 0 auto; padding: 0 20px 80px; position:relative; }
-  header { text-align:center; padding: 64px 0 32px; }
-  header img { width:150px; height:150px; border-radius:34px; box-shadow:0 12px 40px #f2c46d33; }
-  h1 { font-size: 40px; color: var(--moon); margin: 18px 0 0; letter-spacing: .06em; }
-  .lead { font-size: 22px; margin: 12px 0 0; }
-  .sub { color: var(--sub); font-size: 15px; margin-top: 8px; }
-  .cta { display:inline-block; margin-top:28px; background:var(--lamp); color:var(--bg); font-weight:700; padding:14px 30px; border-radius:999px; text-decoration:none; }
-  .soon { color: var(--sub); font-size: 13px; margin-top: 10px; }
-  .cta2 { display:inline-block; margin-top:12px; border:1.5px solid var(--lamp); color:var(--lamp); font-weight:700; padding:12px 28px; border-radius:999px; text-decoration:none; }
-  .live { display:none; margin-top:18px; color: var(--lamp); font-size: 15px; font-weight:700; }
-  .live .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--lamp); margin-right:8px; vertical-align:middle; box-shadow:0 0 10px var(--lamp); }
-  .pair { color: var(--moon); font-size: 17px; margin-top: 28px; }
-  section { margin-top: 56px; }
-  h2 { color: var(--lamp); font-size: 22px; text-align:center; }
-  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; margin-top: 20px; }
-  .card { background: var(--panel); border-radius: 20px; padding: 20px; border:1px solid #262c55; }
-  .card .no { color: var(--lamp); font-weight:700; font-size: 13px; letter-spacing:.1em; }
-  .hero { width:100%; border-radius:24px; margin-top:28px; box-shadow:0 16px 48px #0008; }
-  .card h3 { margin: 6px 0 4px; font-size: 17px; color: var(--moon); }
-  .card p { margin: 0; color: var(--sub); font-size: 14px; }
-  .quote { background: var(--panel2); border-radius: 20px; padding: 24px; text-align:center; font-size: 17px; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px; }
-  .chip { background: var(--panel2); border-radius:999px; padding:6px 14px; font-size:14px; }
-  .care { background: #1d2238; border:1px solid #3a4170; border-radius: 20px; padding: 20px; font-size: 14px; color: var(--sub); }
-  footer { text-align:center; color: var(--sub); font-size: 13px; margin-top: 64px; }
-  footer a { color: var(--accent); }
+:root{--bg:#0d1020;--panel:#171b33;--panel2:#1f2442;--line:#2a3160;--text:#e8e4d8;--sub:#9a98a8;--lamp:#f2c46d;--lamp2:#ffdf9e;--moon:#f5e9c4;--accent:#8fa3ff;--wall:#2a2440;--wall2:#352d50}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#0d1020}
+body{margin:0;background:radial-gradient(ellipse at 30% 0%,#1e2655 0%,var(--bg) 62%) fixed;color:var(--text);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8;overflow-x:hidden}
+a{color:var(--accent)}
+img{max-width:100%;height:auto;display:block}
+
+/* 星（ゆっくりまたたく） */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+.sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--moon);opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.08}}
+
+main{position:relative;z-index:1}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* 上の帯 */
+.top{display:flex;align-items:center;gap:10px;padding:18px 0}
+.top img{width:36px;height:36px;border-radius:9px}
+.top b{font-size:18px;letter-spacing:.08em;color:var(--moon)}
+.top span{margin-left:auto;position:relative;z-index:3;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+
+/* ヒーロー */
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding:28px 0 24px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.3;margin:0;color:var(--moon);letter-spacing:.04em}
+.hero h1 em{font-style:normal;color:var(--lamp);text-shadow:0 0 24px #f2c46d55}
+.hero .lead{font-size:17px;margin:18px 0 0;color:var(--text)}
+.hero .lead small{display:block;color:var(--sub);font-size:14px;margin-top:6px}
+.live{display:none;margin-top:16px;color:var(--lamp);font-size:15px;font-weight:700}
+.live .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lamp);margin-right:8px;vertical-align:middle;box-shadow:0 0 10px var(--lamp);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.ctas{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--lamp);color:#1a1530;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none;box-shadow:0 8px 28px #f2c46d40;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.cta svg{width:18px;height:18px}
+.cta.nudge{animation:nudge 2.6s ease-in-out infinite}
+@keyframes nudge{0%,80%,100%{transform:none}86%{transform:translate(3px,-3px)}92%{transform:translate(-1px,1px)}}
+.cta2{display:inline-block;border:1.5px solid var(--lamp);color:var(--lamp);font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none}
+.note{color:var(--sub);font-size:12.5px;margin-top:10px}
+
+/* 浮かぶ飾り */
+.deco{position:absolute;pointer-events:none;z-index:2}
+.deco svg{display:block}
+.f1{animation:float 6s ease-in-out infinite}
+.f2{animation:float 7s ease-in-out -2s infinite}
+.f3{animation:wobble 5s ease-in-out -1s infinite}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes wobble{50%{translate:0 -6px;rotate:4deg}}
+
+/* 団地のイラスト（CSS） */
+.stage{position:relative;justify-self:center;width:min(380px,100%)}
+.moonb{position:absolute;right:-30px;top:-52px;width:74px;height:74px;border-radius:50%;background:var(--moon);box-shadow:0 0 50px #f5e9c477,inset -14px -6px 0 #e4d39f;animation:float 8s ease-in-out infinite}
+.bldg{position:relative;background:linear-gradient(var(--wall2),var(--wall));border-radius:18px 18px 6px 6px;padding:22px 20px 0;box-shadow:0 30px 60px #0009}
+.roof{position:absolute;left:-10px;right:-10px;top:-12px;height:16px;background:#3d3460;border-radius:8px}
+.rows{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 12px}
+.win{position:relative;aspect-ratio:3/4;border-radius:6px;background:#141a36;border:3px solid #4a4070;overflow:hidden;transition:background .6s,box-shadow .6s}
+.win::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#4a4070}
+.win.on{background:radial-gradient(circle at 50% 60%,var(--lamp2),var(--lamp) 55%,#c98d3a);box-shadow:0 0 22px #f2c46d88}
+.win.on.pop{animation:stick .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stick{0%{transform:scale(.6) rotate(-6deg);filter:brightness(2)}100%{transform:none;filter:none}}
+.win.dim{background:radial-gradient(circle at 50% 60%,#8a744a,#5c4c36);box-shadow:0 0 10px #f2c46d33}
+.door{height:46px;margin:18px auto 0;width:70px;background:#1b1733;border-radius:8px 8px 0 0;border:3px solid #4a4070;border-bottom:0}
+.ground{height:10px;background:#1a1630;border-radius:0 0 6px 6px}
+.bubble{position:absolute;z-index:3;transform:translate(-50%,-100%);background:var(--moon);color:#2a2040;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;animation:bub 2.2s ease-out forwards;pointer-events:none}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:var(--moon);border-bottom:0}
+@keyframes bub{0%{opacity:0;translate:0 6px;scale:.7}15%{opacity:1;translate:0 0;scale:1}75%{opacity:1}100%{opacity:0;translate:0 -14px}}
+.count{text-align:center;margin-top:14px;font-size:14px;color:var(--moon)}
+.count b{color:var(--lamp);font-size:18px}
+.tag2{display:block;font-size:11px;color:var(--sub);margin-top:2px}
+
+.more{display:block;margin:10px auto 0;width:28px;height:44px;border:1.5px solid var(--sub);border-radius:16px;position:relative;opacity:.7}
+.more::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--moon);animation:more 1.8s ease-in-out infinite}
+@keyframes more{50%{translate:0 12px;opacity:.3}}
+
+/* セクション共通 */
+section{padding:72px 0 0}
+.kicker{display:block;text-align:center;color:var(--lamp);font-size:12px;letter-spacing:.3em;font-weight:700}
+h2{font-size:clamp(24px,4vw,34px);text-align:center;color:var(--moon);margin:6px 0 0;line-height:1.45}
+.center{text-align:center;color:var(--sub);margin:12px 0 0}
+
+/* スクロールで出てくる */
+.reveal{opacity:0;translate:0 28px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;translate:0 0}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* つくった理由 */
+.why{max-width:640px;margin:28px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px 28px 24px;font-size:16px;position:relative}
+.why::before{content:"";position:absolute;left:28px;top:-9px;width:18px;height:18px;background:var(--panel);border-left:1px solid var(--line);border-top:1px solid var(--line);rotate:45deg}
+.why p{margin:0 0 10px}
+.why .sign{color:var(--sub);font-size:13px;text-align:right;margin:0}
+
+/* 流れ */
+.flow{margin-top:40px;display:grid;gap:56px}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.step:nth-child(even) .step-text{order:2}
+.num{display:inline-block;font-weight:800;color:#1a1530;background:var(--lamp);border-radius:999px;padding:2px 14px;font-size:13px;letter-spacing:.12em}
+.step h3{font-size:clamp(22px,3.4vw,28px);margin:12px 0 8px;color:var(--moon);line-height:1.45}
+.step p{margin:0;color:var(--sub)}
+.frame{justify-self:center;width:min(270px,80%);border-radius:30px;padding:8px;background:#232846;border:1px solid var(--line);box-shadow:0 24px 60px #000a;rotate:-2deg;transition:rotate .5s}
+.step:nth-child(even) .frame{rotate:2deg}
+.frame:hover{rotate:0deg}
+.frame img{border-radius:22px}
+.cap{font-size:11px;color:var(--sub);text-align:center;margin-top:6px}
+
+/* ためしに */
+.try{margin:34px auto 0;max-width:560px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:26px}
+.try .rows{grid-template-columns:repeat(5,1fr);gap:12px}
+.try .win{cursor:pointer}
+.try .win:not(.on){cursor:default}
+.try .win.got{box-shadow:0 0 0 3px var(--moon),0 0 30px #f5e9c4aa}
+.try-msg{text-align:center;font-size:14px;color:var(--moon);margin:16px 0 0;min-height:1.8em}
+
+/* できること */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;transition:translate .3s,border-color .3s}
+.tile:hover{translate:0 -4px;border-color:#f2c46d66}
+.tile.wide{grid-column:span 2}
+.tile.tall{grid-row:span 2}
+.tile h3{margin:0 0 6px;font-size:17px;color:var(--moon)}
+.tile p{margin:0;color:var(--sub);font-size:14px}
+.ico{width:38px;height:38px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;margin-bottom:12px}
+.ico svg{width:22px;height:22px;stroke:var(--lamp);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 様子のテロップ（流れる） */
+.marquee{margin-top:30px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:10px;width:max-content;animation:slide 32s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:14px;white-space:nowrap}
+.chip.hot{border-color:#f2c46d77;color:var(--lamp)}
+
+/* 安心 */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.fact{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 12px}
+.fact b{display:block;color:var(--lamp);font-size:20px}
+.fact span{font-size:13px;color:var(--sub)}
+.care{margin-top:20px;background:#1d2238;border:1px solid #3a4170;border-radius:20px;padding:20px 22px;font-size:14px;color:var(--sub)}
+.care strong{color:var(--moon)}
+
+/* さいご */
+.final{text-align:center;padding:90px 0 20px}
+.final h2{margin-bottom:6px}
+.final .ctas{justify-content:center}
+.final .owl{width:96px;height:96px;border-radius:24px;margin:0 auto 18px;box-shadow:0 12px 40px #f2c46d33;animation:float 6s ease-in-out infinite}
+.help{max-width:560px;margin:36px auto 0;text-align:left;font-size:13px;color:var(--sub);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.help summary{cursor:pointer;color:var(--text)}
+.help ol{margin:8px 0 0;padding-left:20px}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:40px 0 60px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:10px;text-align:center}
+  .ctas{justify-content:center}
+  .stage{margin-top:26px;width:min(330px,92%)}
+  .step,.step:nth-child(even){grid-template-columns:1fr;gap:20px;text-align:center}
+  .step:nth-child(even) .step-text{order:0}
+  .bento{grid-template-columns:1fr 1fr}
+  .tile.wide{grid-column:span 2}.tile.tall{grid-row:auto}
+  .facts{grid-template-columns:1fr 1fr}
+  .try{padding:18px}.try .rows{grid-template-columns:repeat(5,1fr);gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;translate:0 0}
+}
 </style>
 </head>
 <body>
-<div class="stars"></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
 <main>
-  <header>
-    <img src="icon.png" alt="よなかまのアイコン（ナイトキャップをかぶったフクロウ）">
-    <h1>よなかま</h1>
-    <p class="lead">夜の団地で、灯りをともそう。</p>
-    <p class="sub">授乳、夜泣き、寝かしつけ。<br>同じ時間に起きている人の窓に、ひとつずつ明かりがつきます。</p>
-    <p class="live" id="live" aria-live="polite"></p>
-    <img class="hero" src="og.png" alt="夜の団地。いくつかの窓に明かりがつき、動物たちが赤ちゃんを抱っこしている">
-    <a class="cta" href="https://apps.apple.com/jp/app/id6835479495">App Storeで無料ダウンロード</a><br>
-    <a class="cta2" href="/app/">ブラウザで今すぐ使う（web版）</a>
-    <p class="soon">iPhone版を配信中・web版はAndroidやパソコンでも使えます（Android版アプリは準備中です）<br>web版の記録は、あとからiPhoneアプリに引き継げます</p>
-    <p class="pair">記録は、いつものアプリで。<br>夜のさみしさは、よなかまで。</p>
-  </header>
+<div class="wrap">
 
-  <section id="about">
-    <div class="quote">文章のやりとりはありません。<br>部屋に入ると、あなたの窓に明かりがつき、<br>同じ時間に起きている人の窓も灯ります。</div>
-  </section>
+  <div class="top">
+    <img src="icon.png" alt="">
+    <b>よなかま</b>
+    <span>iPhoneアプリ・無料</span>
+  </div>
 
-  <section>
-    <h2>できること</h2>
-    <div class="grid">
-      <div class="card"><div class="no">01</div><h3>窓に明かりがつく</h3><p>「いま、○人がおなじ夜を過ごしています」。少し前までいた人の窓も、30分だけうっすら残ります。名前やメールの登録はいりません。</p></div>
-      <div class="card"><div class="no">02</div><h3>いまの様子を知らせる</h3><p>授乳中、夜泣き中、抱っこでゆらゆら……。選んだ様子に合わせて、窓の中の様子が変わります。</p></div>
-      <div class="card"><div class="no">03</div><h3>「おつかれ」を送り合う</h3><p>仲間の窓をタップするだけ。決まったひとことだけが届き、窓がぽっと光ります。</p></div>
-      <div class="card"><div class="no">04</div><h3>がんばった時間が記録に</h3><p>起きていた時間は、夜ごとの記録になって積み上がります。月の満ち欠けで見返せます。</p></div>
-      <div class="card"><div class="no">05</div><h3>ごほうびと称号</h3><p>ポイントでナイトキャップやブランケットと交換。早く眠れた夜にもボーナスがあります。</p></div>
-      <div class="card"><div class="no">06</div><h3>夜中にやさしい</h3><p>まぶしくない「まっくらモード」、片手で操作、通知で起こさない。雨の音などの環境音も。</p></div>
-      <div class="card"><div class="no">07</div><h3>家族や友だちと同じ棟に</h3><p>「あいことば」を共有すれば、夫婦やママ友と同じ団地で過ごせます。</p></div>
-      <div class="card"><div class="no">08</div><h3>よなかま＋（任意）</h3><p>基本はずっと無料。＋では夜のリズムや朝のバトン、窓の模様替え、環境音の追加などが使えます。</p></div>
+  <!-- ヒーロー -->
+  <div class="hero">
+    <div class="deco f1" style="left:-8px;top:0" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 9.2l-5.2 4.3L17.6 21 12 17l-5.6 4 1.8-7.5L3 9.2l6.6-.6z" fill="#f2c46d" opacity=".85"/></svg>
+    </div>
+    <div class="deco f2" style="left:44%;top:-6px" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 9.2l-5.2 4.3L17.6 21 12 17l-5.6 4 1.8-7.5L3 9.2l6.6-.6z" fill="#f5e9c4" opacity=".7"/></svg>
+    </div>
+    <div class="deco f3" style="left:38%;bottom:6px" aria-hidden="true">
+      <svg width="64" height="30" viewBox="0 0 64 30"><path d="M14 28h38a10 10 0 0 0 0-20 14 14 0 0 0-26-2A11 11 0 0 0 14 28z" fill="#3a4170" opacity=".8"/></svg>
+    </div>
+
+    <div>
+      <h1>夜中の授乳、<br><em>ひとりじゃない。</em></h1>
+      <p class="lead">同じ時間に起きている人の窓に、<br>ひとつずつ明かりがつきます。
+        <small>チャットはなし。窓をタップして「おつかれ」を送り合うだけ。</small></p>
+      <p class="live" id="live" aria-live="polite"></p>
+      <div class="ctas">
+        <a class="cta nudge" href="https://apps.apple.com/jp/app/id6835479495">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.9-1.1-3-4.3zM13.9 5.2c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+          App Storeで無料ダウンロード</a>
+        <a class="cta2" href="/app/">ブラウザで使う</a>
+      </div>
+      <p class="note">名前やメールの登録はいりません。web版はAndroidやパソコンでも使えます。</p>
+    </div>
+
+    <div class="stage" aria-label="夜の団地のイメージ。窓にひとつずつ明かりがつく">
+      <div class="moonb" aria-hidden="true"></div>
+      <div class="bldg">
+        <div class="roof"></div>
+        <div class="rows" id="heroWins"></div>
+        <div class="door"></div>
+      </div>
+      <div class="ground"></div>
+      <p class="count">窓がひとつ灯るたびに、<br>どこかで誰かが起きています<span class="tag2">イメージ</span></p>
+    </div>
+  </div>
+  <a class="more" href="#why" aria-label="下へ"></a>
+
+  <!-- つくった理由 -->
+  <section id="why">
+    <span class="kicker reveal">WHY</span>
+    <h2 class="reveal d1">スマホの明かりだけが<br>光っている時間に。</h2>
+    <div class="why reveal d2">
+      <p>夜中の授乳や寝かしつけで起きていると、世界で自分だけが起きているような気がしてきます。</p>
+      <p>でも本当は、同じ時間に、同じように赤ちゃんを抱っこしている人がたくさんいる。それが見えるだけで、少し楽になるかもしれない。そう思って作りました。</p>
+      <p>話しかけなくていい。がんばらなくていい。窓に明かりをつけて、となりの窓に「おつかれ」を送るだけのアプリです。</p>
+      <p class="sign">よなかま 開発者より</p>
     </div>
   </section>
 
-  <section>
-    <h2>いまの様子を、ひとつ選ぶだけ</h2>
-    <div class="chips">
-      <span class="chip">授乳・ミルク中</span><span class="chip">夜泣き中</span><span class="chip">抱っこでゆらゆら</span>
-      <span class="chip">抱っこで歩いてる</span><span class="chip">寝たと思ったら起きた</span><span class="chip">もう限界…</span>
-      <span class="chip">やっと寝た</span>
+  <!-- 流れ -->
+  <section id="how">
+    <span class="kicker reveal">HOW</span>
+    <h2 class="reveal d1">ひらいて、灯して、<br>「おつかれ」。</h2>
+    <div class="flow">
+      <div class="step">
+        <div class="step-text reveal">
+          <span class="num">01</span>
+          <h3>開くと、あなたの窓が灯る</h3>
+          <p>夜の団地に入ると、自分の窓に明かりがつきます。同じ時間に起きている人の窓も、ひとつずつ灯っていきます。</p>
+        </div>
+        <div class="reveal d2"><div class="frame"><img src="img/s-lamp.webp" alt="夜の団地。いくつかの窓に動物たちがいる画面" loading="lazy" width="560" height="1204"></div><p class="cap">画面はイメージです</p></div>
+      </div>
+      <div class="step">
+        <div class="step-text reveal">
+          <span class="num">02</span>
+          <h3>いまの様子を、ひとつ選ぶだけ</h3>
+          <p>授乳中、夜泣き中、抱っこでゆらゆら。選んだ様子が窓の中にそっと出ます。文字を打つ必要はありません。</p>
+        </div>
+        <div class="reveal d2"><div class="frame"><img src="img/s-status.webp" alt="いまの様子を選ぶ画面" loading="lazy" width="560" height="1204"></div><p class="cap">画面はイメージです</p></div>
+      </div>
+      <div class="step">
+        <div class="step-text reveal">
+          <span class="num">03</span>
+          <h3>窓をタップで「おつかれ」</h3>
+          <p>決まったひとことだけが届いて、相手の窓がぽっと光ります。誰かからの「おつかれ」も、あなたの窓に届きます。</p>
+        </div>
+        <div class="reveal d2"><div class="frame"><img src="img/s-otsukare.webp" alt="「おつかれ」が届いた画面" loading="lazy" width="560" height="1204"></div><p class="cap">画面はイメージです</p></div>
+      </div>
+      <div class="step">
+        <div class="step-text reveal">
+          <span class="num">04</span>
+          <h3>帰るとき、今夜が1枚のカードに</h3>
+          <p>起きていた時間とひとことが、夜ごとのカードになって残ります。通った夜は称号にもなります。</p>
+        </div>
+        <div class="reveal d2"><div class="frame"><img src="img/s-card.webp" alt="今夜のカードの画面" loading="lazy" width="560" height="1204"></div><p class="cap">画面はイメージです</p></div>
+      </div>
     </div>
-    <p class="sub" style="text-align:center">夜に仕事や勉強をする人のための「よふかし作業部屋」もあります。</p>
   </section>
 
-  <section>
-    <div class="care">
-      <strong style="color:var(--moon)">ひとりで抱えないでね</strong><br>
+  <!-- ためしに -->
+  <section id="try">
+    <span class="kicker reveal">TRY</span>
+    <h2 class="reveal d1">ためしに、灯っている窓を<br>タップしてみてください</h2>
+    <p class="center reveal d1">ここにある窓は見本です。アプリの中では、本当に起きている人の窓だけが灯ります。</p>
+    <div class="try reveal d2">
+      <div class="rows" id="tryWins"></div>
+      <p class="try-msg" id="tryMsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- できること -->
+  <section id="features">
+    <span class="kicker reveal">FEATURES</span>
+    <h2 class="reveal d1">夜中に使うことだけを考えて</h2>
+    <div class="bento">
+      <div class="tile wide reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-4h4v4"/></svg></div>
+        <h3>窓に明かりがつく</h3><p>「いま、○人がおなじ夜を過ごしています」。少し前までいた人の窓も、30分だけうっすら残ります。</p></div>
+      <div class="tile reveal d1">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+        <h3>まぶしくない</h3><p>暗い画面と「まっくらモード」。片手で操作できます。</p></div>
+      <div class="tile tall reveal d2">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M10 5h4"/></svg></div>
+        <h3>ロック画面にも灯り</h3><p>部屋にいるあいだは、ロック画面とDynamic Islandに自分の灯りと人数が出ます。画面を消して赤ちゃんを抱いていても、ひとりじゃないことが分かります。</p></div>
+      <div class="tile reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></div>
+        <h3>あとで届くおつかれ</h3><p>留守のあいだの「おつかれ」も、次に開いたときに受け取れます。</p></div>
+      <div class="tile reveal d1">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
+        <h3>人が来たらそっと</h3><p>誰かが灯りをつけたら、小さく震えて知らせます。</p></div>
+      <div class="tile wide reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c.6-3.3 3-5 6-5s5.4 1.7 6 5M15 15.3c2.6-.4 5 1 5.6 4.7"/></svg></div>
+        <h3>家族や友だちと同じ棟に</h3><p>「あいことば」を共有すれば、夫婦やママ友と同じ団地で過ごせます。夜に作業や勉強をする人の「よふかし棟」もあります。</p></div>
+      <div class="tile wide reveal d1">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div>
+        <h3>がんばった夜が残る</h3><p>起きていた時間は夜ごとの記録に。ポイントでナイトキャップやブランケットと交換できて、早く眠れた夜にもボーナスがあります。</p></div>
+    </div>
+
+    <div class="marquee reveal" aria-label="選べる様子の例">
+      <div class="track" id="track">
+        <span class="chip hot">授乳・ミルク中</span><span class="chip">夜泣き中</span><span class="chip">抱っこでゆらゆら</span><span class="chip">抱っこで歩いてる</span><span class="chip">ゲップ待ち</span><span class="chip">おむつ替え</span><span class="chip hot">寝たと思ったら起きた</span><span class="chip">もう限界…</span><span class="chip">やっと寝た</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安心 -->
+  <section id="safe">
+    <span class="kicker reveal">SAFE</span>
+    <h2 class="reveal d1">知らない人と、<br>話さなくていい</h2>
+    <div class="facts">
+      <div class="fact reveal"><b>チャットなし</b><span>届くのは決まったひとことだけ</span></div>
+      <div class="fact reveal d1"><b>匿名</b><span>どうぶつの名前で参加</span></div>
+      <div class="fact reveal d2"><b>登録なし</b><span>名前もメールもいりません</span></div>
+      <div class="fact reveal d3"><b>無料</b><span>基本はずっと無料です</span></div>
+    </div>
+    <div class="care reveal">
+      <strong>ひとりで抱えないでね</strong><br>
       子どもの急な症状で迷ったときは <strong>#8000（子ども医療電話相談）</strong>、子育ての疲れや悩みは
-      <a href="https://www.cfa.go.jp/policies/jidougyakutai/oyako-line/" style="color:var(--accent)">親子のための相談LINE（こども家庭庁）</a> に相談できます。
+      <a href="https://www.cfa.go.jp/policies/jidougyakutai/oyako-line/">親子のための相談LINE（こども家庭庁）</a> に相談できます。
       アプリの中でも「もう限界…」を選ぶと、相談先をご案内します。
     </div>
   </section>
 
-  <section style="text-align:center">
-    <a class="cta" href="https://apps.apple.com/jp/app/id6835479495">App Storeで無料ダウンロード</a><br>
-    <a class="cta2" href="/app/">ブラウザで今すぐ使う（web版）</a>
-    <p class="soon">Android版アプリは準備中です</p>
-  </section>
+  <!-- さいご -->
+  <div class="final">
+    <img class="owl reveal" src="icon.png" alt="よなかまのアイコン（ナイトキャップをかぶったフクロウ）">
+    <h2 class="reveal d1">今夜、あなたの窓にも<br>明かりを。</h2>
+    <p class="center reveal d1">記録は、いつものアプリで。夜のさみしさは、よなかまで。</p>
+    <div class="ctas reveal d2">
+      <a class="cta nudge" href="https://apps.apple.com/jp/app/id6835479495">App Storeで無料ダウンロード</a>
+      <a class="cta2" href="/app/">ブラウザで使う</a>
+    </div>
+    <p class="note">web版の記録は、あとからiPhoneアプリに引き継げます。Android版アプリは準備中です。</p>
+    <details class="help">
+      <summary>InstagramやTikTokから開いて、ダウンロードできないときは</summary>
+      <ol>
+        <li>画面の右上（または右下）の「…」をタップ</li>
+        <li>「ブラウザで開く」または「Safariで開く」を選ぶ</li>
+        <li>開いたページの「App Storeで無料ダウンロード」をタップ</li>
+      </ol>
+    </details>
+  </div>
 
   <footer>
     <p>よなかま</p>
     <p><a href="/notes/">夜の読みもの</a>　／　<a href="privacy.html">プライバシーポリシー</a>　／　お問い合わせ：<a href="mailto:donpanillo@gmail.com">donpanillo@gmail.com</a>　／　<a href="https://x.com/yonakamajp">X</a></p>
   </footer>
+</div>
 </main>
+
 <script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 星
+  var sky=document.getElementById('sky');
+  for(var i=0;i<60;i++){var s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(-Math.random()*4)+'s';if(Math.random()<.2){s.style.width=s.style.height='3px'}sky.appendChild(s)}
+
+  // ヒーローの団地：窓がひとつずつ灯る（イメージ）
+  var hw=document.getElementById('heroWins'), N=16, wins=[];
+  for(var j=0;j<N;j++){var w=document.createElement('div');w.className='win';hw.appendChild(w);wins.push(w)}
+  var order=[9,5,14,2,11,7,0,12], lit=0;
+  var words=['おつかれ','おつかれさま','おつかれ'];
+  function bubble(host,el,text){
+    var r=el.getBoundingClientRect(), h=host.getBoundingClientRect();
+    var b=document.createElement('span');b.className='bubble';b.textContent=text;
+    b.style.left=(r.left-h.left+r.width/2)+'px';b.style.top=(r.top-h.top-4)+'px';
+    host.appendChild(b);setTimeout(function(){b.remove()},2300);
+  }
+  function step(){
+    if(lit<order.length){var w=wins[order[lit]];w.classList.add('on','pop');lit++;
+      if(lit===order.length){setTimeout(loopBub,600)}
+      setTimeout(step,reduce?0:650);}
+  }
+  function loopBub(){
+    if(reduce) return;
+    var w=wins[order[Math.floor(Math.random()*order.length)]];
+    bubble(hw.parentNode,w,words[Math.floor(Math.random()*words.length)]);
+    // ときどき1つ消えて、別の窓が灯る（帰る人・来る人）
+    if(Math.random()<.35){
+      var offI=order[Math.floor(Math.random()*order.length)]; wins[offI].classList.remove('on','pop'); wins[offI].classList.add('dim');
+      var cand=[];for(var k=0;k<N;k++){if(!wins[k].classList.contains('on')&&!wins[k].classList.contains('dim'))cand.push(k)}
+      if(cand.length){var n=cand[Math.floor(Math.random()*cand.length)];order[order.indexOf(offI)]=n;setTimeout(function(){wins[n].classList.add('on','pop')},900)}
+      setTimeout(function(){wins[offI].classList.remove('dim')},6000);
+    }
+    setTimeout(loopBub,2600);
+  }
+  setTimeout(step,reduce?0:500);
+
+  // ためしに：灯っている窓をタップすると「おつかれ」
+  var tw=document.getElementById('tryWins'), msg=document.getElementById('tryMsg');
+  var names=['やさしいハリネズミ','しずかなコウモリ','ねむいネコ','ほかほかアライグマ','3時のキツネ','つきあかりのフクロウ'];
+  var litT=[1,3,6,8,12,13], sent=0;
+  for(var t=0;t<15;t++){(function(t){
+    var w=document.createElement('div');w.className='win'+(litT.indexOf(t)>=0?' on':'');
+    if(litT.indexOf(t)>=0){w.setAttribute('role','button');w.setAttribute('tabindex','0');var nm=names[litT.indexOf(t)%names.length];w.setAttribute('aria-label',nm+'の窓（見本）に「おつかれ」を送る');
+      var go=function(){ if(w.classList.contains('got')) return; w.classList.add('got');bubble(tw.parentNode,w,'おつかれ');sent++;
+        msg.textContent = sent===1 ? nm+'の窓に「おつかれ」を送りました（見本）' : sent+'つの窓に「おつかれ」を送りました（見本）';
+        if(sent===litT.length) msg.textContent='ぜんぶの窓に届きました。今夜はアプリで、本物の窓にどうぞ。'; };
+      w.addEventListener('click',go);w.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});}
+    tw.appendChild(w);})(t)}
+
+  // テロップを2周ぶんに
+  var tr=document.getElementById('track'); tr.innerHTML+=tr.innerHTML;
+
+  // スクロールで出てくる
+  var els=document.querySelectorAll('.reveal');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)})}
+})();
+
 // いま起きている人数（人数だけ。だれかは分からない）。夜のあいだだけ、0人のときは出さない
 (function(){
   var h=new Date().getHours(); if(h>=6&&h<18) return;
