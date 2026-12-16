@@ -1,5 +1,16 @@
 [
   {
+    "id": "2026-12-16-v1-5",
+    "date": "2026-12-16",
+    "title": "1.5を公開しました：灯り番、ご当地の切手、新しい部屋の画面",
+    "body": "人が少ない夜も、棟の灯り番（人ではない住人）が一緒に灯りの番をしてくれます。国と地域を窓に出すと、「おつかれ」にご当地の切手がつき、図鑑の「夜の切手帳」に集まります。部屋の画面も、片手で使いやすく作り直しました。だれかが灯りをつけたら、音なしでそっと知らせる設定もあります。App Storeでアップデートしてください。",
+    "url": "https://apps.apple.com/app/id6835479495",
+    "en": {
+      "title": "Version 1.5: lamp keepers, local stamps, and a new room screen",
+      "body": "On quiet nights, the building's lamp keepers (residents who aren't people) keep watch with you. Show your country and region on your window, and your \"Otsukare\" carries a local stamp that collects in the Night Stamp Book. The room screen has been rebuilt for one-handed use, and you can choose a silent notice when someone lights up a window. Update from the App Store."
+    }
+  },
+  {
     "id": "2026-11-25-v1-3",
     "date": "2026-11-25",
     "title": "1.3を公開しました：部屋が見やすく、少し離れても戻れるように",
