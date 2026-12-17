@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yonakama · 새벽 세 시, 나만 깨어 있을까?</title><meta name="description" content="수유를 하거나 늦게까지 일하는 밤, 내 창문에 불을 켜 보세요. 같은 시간에 깨어 있는 이웃의 창문을 누르면 채팅 없이도 응원을 보낼 수 있어요.">
+<meta property="og:image" content="https://yonakama.jp/ko/demo-room.png">
+<style>
+body{background:#100f21;color:#f6eddc;font:17px/1.7 system-ui;margin:0 auto;width:min(90%,860px);word-break:keep-all;overflow-wrap:anywhere}
+nav,footer{display:flex;gap:16px;flex-wrap:wrap;padding:18px 0}a{color:#efcf93}strong{margin-right:auto}
+main{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:5vw;padding:4vh 0}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.35;margin:0}p{color:#d4cbe2}
+main a{display:block;padding:12px;text-align:center}.store{background:#f4c777;color:#131123;text-decoration:none;border-radius:32px;font-weight:bold}
+video{display:block;width:min(100%,285px);border-radius:22px;margin:auto}
+@media(max-width:650px){main{display:block;padding:12px 0}video{margin-top:16px;width:65%}}
+</style></head><body>
+<nav><strong>Yonakama</strong><a href="/?lang=ja">日本語</a><a href="/ko/">한국어</a><a href="/tw/">繁體中文</a></nav>
+<main><section><h1>새벽 세 시, 나만 깨어 있을까?</h1><p>수유를 하거나 늦게까지 일하는 밤, 내 창문에 불을 켜 보세요. 같은 시간에 깨어 있는 이웃의 창문을 누르면 채팅 없이도 응원을 보낼 수 있어요.</p>
+<a class="store" href="https://apps.apple.com/kr/app/id6835479495">App Store에서 무료로 받기</a>
+<a id="web" href="/app/?lang=ko">웹에서 먼저 체험하기</a></section>
+<video controls playsinline muted preload="none" aria-label="동물을 고르고 방을 꾸며 내 창문에 불을 켜는 모습" poster="demo-room.png" src="demo.mp4"></video></main>
+<footer>DonPanillo <a href="/privacy.html">개인정보 처리방침 (일본어)</a><a href="mailto:donpanillo@gmail.com">donpanillo@gmail.com</a></footer>
+<script>
+const web=document.querySelector('#web'), url=new URL(web.href);
+for(const [key,value] of new URLSearchParams(location.search)) if(/^utm_(source|medium|campaign|content)$/.test(key)) url.searchParams.set(key,value);
+web.href=url.href;
+</script></body></html>
