@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hans" data-topic="open">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1020">
+<title>Yonakama · 还有谁醒着？</title>
+<meta name="description" content="有人进来，窗户就会亮。点一下对方的窗户，送去一句鼓励。对方会用自己的语言看到它。">
+<link rel="canonical" href="https://yonakama.jp/cn/">
+<link rel="alternate" hreflang="ja" href="https://yonakama.jp/">
+<link rel="alternate" hreflang="en" href="https://yonakama.jp/en/">
+<link rel="alternate" hreflang="ko" href="https://yonakama.jp/ko/">
+<link rel="alternate" hreflang="zh-Hant" href="https://yonakama.jp/tw/">
+<link rel="alternate" hreflang="zh-Hans" href="https://yonakama.jp/cn/">
+<link rel="alternate" hreflang="es" href="https://yonakama.jp/es/">
+<link rel="alternate" hreflang="vi" href="https://yonakama.jp/vi/">
+<link rel="alternate" hreflang="id" href="https://yonakama.jp/id/">
+<link rel="alternate" hreflang="th" href="https://yonakama.jp/th/">
+<link rel="alternate" hreflang="fr" href="https://yonakama.jp/fr/">
+<link rel="alternate" hreflang="de" href="https://yonakama.jp/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://yonakama.jp/br/">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yonakama">
+<meta property="og:title" content="Yonakama · 还有谁醒着？">
+<meta property="og:description" content="有人进来，窗户就会亮。点一下对方的窗户，送去一句鼓励。对方会用自己的语言看到它。">
+<meta property="og:url" content="https://yonakama.jp/cn/">
+<meta property="og:image" content="https://yonakama.jp/welcome/cover-cn.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/welcome/style.css?v=74f28a93cd18">
+<script type="application/json" id="copy">{"topics":{"open":{"label":"还没睡","title":"还有谁醒着？","intro":"有人进来，窗户就会亮。点一下对方的窗户，送去一句鼓励。对方会用自己的语言看到它。","extra":"安静地待一会儿","detail":"只看也可以。听听音乐盒，困了就去睡吧。"},"feed":{"label":"照顾宝宝","title":"深夜还在哄宝宝？","intro":"抱着宝宝腾不出手打字？看看还有谁亮着灯，轻点一下就能给对方打气。","extra":"单手就能用","detail":"屏幕可以调暗，也可以关掉声音。随时都能离开。"},"study":{"label":"学习和工作","title":"还有人在赶工吗？","intro":"打开一扇窗，和还在学习或工作的人一起度过这段时间。","extra":"专注手头的事","detail":"打开雨声，设好计时器。无需回复任何人。"}},"demo":"示例 · 点一下窗户","messages":[["ja","日语问候","「おつかれ」が届いています"],["ko","韩语问候","응원이 도착했어요"],["zh-Hant","繁体中文问候","收到了「辛苦了」"]],"replay":"其他语言"}</script>
+<script defer src="/welcome/scene.js?v=74f28a93cd18"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><img alt="" src="/icon-192.png" width="40" height="40">Yonakama</div>
+  <details class="languages">
+    <summary aria-label="语言 · 简体中文">
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+      简体中文<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+    </summary>
+    <nav aria-label="语言"><a lang="ja" href="/?lang=ja">日本語</a><a lang="en" href="/en/">English</a><a lang="ko" href="/ko/">한국어</a><a lang="zh-Hant" href="/tw/">繁體中文</a><a lang="zh-Hans" href="/cn/" aria-current="page">简体中文</a><a lang="es" href="/es/">Español</a><a lang="vi" href="/vi/">Tiếng Việt</a><a lang="id" href="/id/">Bahasa Indonesia</a><a lang="th" href="/th/">ไทย</a><a lang="fr" href="/fr/">Français</a><a lang="de" href="/de/">Deutsch</a><a lang="pt-BR" href="/br/">Português (Brasil)</a></nav>
+  </details>
+</header>
+<main>
+  <section class="intro" aria-labelledby="headline">
+    <div class="story">
+      <div class="choices" role="group" aria-label="今晚你在做什么？" hidden><button type="button" data-scene="feed" aria-pressed="false">照顾宝宝</button><button type="button" data-scene="study" aria-pressed="false">学习和工作</button><button type="button" data-scene="open" aria-pressed="true">还没睡</button></div>
+      <h1 id="headline">还有谁醒着？</h1>
+      <p class="lead" id="intro">有人进来，窗户就会亮。点一下对方的窗户，送去一句鼓励。对方会用自己的语言看到它。</p>
+    </div>
+    <figure>
+      <button class="demo" disabled type="button">
+        <span class="scene" aria-hidden="true">
+          <span class="wall">
+            <img class="floor" src="/welcome/floor.png" width="1080" height="450" alt="">
+            <img class="actor me" src="/welcome/open.png" width="320" height="288" alt="" fetchpriority="high">
+            <img class="actor other" src="/welcome/neighbor.png" width="320" height="288" alt="" fetchpriority="high">
+            <img class="letter" src="/welcome/letter.png" width="110" height="100" alt="">
+          </span>
+          <span class="who my"><span>你</span></span>
+          <span class="who their"><span>邻居</span></span>
+        </span>
+        <span class="prompt" hidden>示例 · 点一下窗户</span>
+      </button>
+      <figcaption id="result" role="status" aria-live="polite"><span id="translation"></span><bdi id="message"></bdi></figcaption>
+    </figure>
+    <div class="actions">
+      <a id="web" href="/app/?lang=zh-Hans">在浏览器中体验<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="store" href="https://apps.apple.com/app/id6835479495" rel="noreferrer">App Store · iPhone<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      <p class="free">免费进入，不用注册，也不用聊天。</p>
+    </div>
+  </section>
+  <section class="notes">
+    <article>
+      <img id="tool" src="/welcome/music.png" width="72" height="72" alt="" loading="lazy">
+      <div><h2 id="extra">安静地待一会儿</h2><p id="detail">只看也可以。听听音乐盒，困了就去睡吧。</p></div>
+    </article>
+    <article>
+      <img src="/welcome/lamp.png" width="72" height="72" alt="" loading="lazy">
+      <div><h2>只有我一个人怎么办？</h2><p>可以调暗屏幕，听听雨声。有人加入时，窗户会亮起来。守灯员是动物角色，不计入人数。</p></div>
+    </article>
+    <article>
+      <img src="/welcome/clock.png" width="72" height="72" alt="" loading="lazy">
+      <div><h2>布置自己的房间</h2><p>选一只动物和昵称，再布置房间。别人能看到你的动物和昵称。房间是否公开，由你决定。</p></div>
+    </article>
+    <a class="again" href="/app/?lang=zh-Hans">在浏览器中体验<span aria-hidden="true">›</span></a>
+  </section>
+</main>
+<footer>
+  <span>DonPanillo</span>
+  <a href="/privacy.html#en">隐私政策（英文）</a>
+  <a href="mailto:support@yonakama.jp">反馈与支持</a>
+</footer>
+</body></html>
