@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-topic="open">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1020">
+<title>Yonakama · Quiet company for late nights</title>
+<meta name="description" content="Up with a baby, working late, or just wide awake? Share a quiet moment with someone else who’s up. Tap a window to send a cheer. No typing required.">
+<link rel="canonical" href="https://yonakama.jp/en/">
+<link rel="alternate" hreflang="ja" href="https://yonakama.jp/">
+<link rel="alternate" hreflang="en" href="https://yonakama.jp/en/">
+<link rel="alternate" hreflang="ko" href="https://yonakama.jp/ko/">
+<link rel="alternate" hreflang="zh-Hant" href="https://yonakama.jp/tw/">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yonakama">
+<meta property="og:title" content="Yonakama · Quiet company for late nights">
+<meta property="og:description" content="Up with a baby, working late, or just wide awake? Share a quiet moment with someone else who’s up. Tap a window to send a cheer. No typing required.">
+<meta property="og:url" content="https://yonakama.jp/en/">
+<meta property="og:image" content="https://yonakama.jp/welcome/cover-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/welcome/style.css?v=9b2d4bc1b1b1">
+<script type="application/json" id="copy">{"topics":{"open":{"label":"Still awake","title":"Anyone else awake?","intro":"A window lights up when someone joins. Tap theirs to send a little cheer, even if you speak different languages.","extra":"A quiet place to land","detail":"Just looking is fine. Choose a window, turn on the music box or leave whenever you feel sleepy."},"feed":{"label":"Baby care","title":"Up for a night feed?","intro":"Join other parents who are up with their babies. Tap a lit window to send a little cheer with one hand.","extra":"One hand free is enough","detail":"Choose “Join parents” and tap “Dim screen” to keep the light low. Sound stays off until you choose it."},"study":{"label":"Work or study","title":"Still at your desk?","intro":"Find quiet company for a late shift or a study session. Tap a neighbor’s window to send a cheer without starting a chat.","extra":"Keep your focus","detail":"Choose “Join night owls” and tap “Play rain” for background sound while the app is open. Or keep it quiet and just watch the windows."}},"demo":"Demo · Tap a window","messages":[["ja","A cheer in Japanese","「おつかれ」が届いています"],["ko","A cheer in Korean","응원이 도착했어요"],["zh-Hant","A cheer in Traditional Chinese","收到了「辛苦了」"]],"replay":"Another language"}</script>
+<script defer src="/welcome/scene.js?v=9b2d4bc1b1b1"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><img alt="" src="/icon-192.png" width="40" height="40">Yonakama</div>
+  <details class="languages">
+    <summary aria-label="Language · English">
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+      English<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+    </summary>
+    <nav aria-label="Language"><a lang="ja" href="/?lang=ja">日本語</a><a lang="en" href="/en/" aria-current="page">English</a><a lang="ko" href="/ko/">한국어</a><a lang="zh-Hant" href="/tw/">繁體中文</a></nav>
+  </details>
+</header>
+<main>
+  <section class="intro" aria-labelledby="headline">
+    <div class="story">
+      <div class="choices" role="group" aria-label="What brings you here?" hidden><button type="button" data-scene="feed" aria-pressed="false">Baby care</button><button type="button" data-scene="study" aria-pressed="false">Work or study</button><button type="button" data-scene="open" aria-pressed="true">Still awake</button></div>
+      <h1 id="headline">Anyone else awake?</h1>
+      <p class="lead" id="intro">A window lights up when someone joins. Tap theirs to send a little cheer, even if you speak different languages.</p>
+    </div>
+    <figure>
+      <button class="demo" disabled type="button">
+        <span class="scene" aria-hidden="true">
+          <span class="wall">
+            <img class="floor" src="/welcome/floor.png" width="1080" height="450" alt="">
+            <img class="actor me" src="/welcome/open.png" width="320" height="288" alt="" fetchpriority="high">
+            <img class="actor other" src="/welcome/neighbor.png" width="320" height="288" alt="" fetchpriority="high">
+            <img class="letter" src="/welcome/letter.png" width="110" height="100" alt="">
+          </span>
+          <span class="who my"><span>You</span></span>
+          <span class="who their"><span>Neighbor</span></span>
+        </span>
+        <span class="prompt" hidden>Demo · Tap a window</span>
+      </button>
+      <figcaption id="result" role="status" aria-live="polite"><span id="translation"></span><bdi id="message"></bdi></figcaption>
+    </figure>
+    <div class="actions">
+      <a id="web" href="/app/?lang=en">Try it in your browser<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="store" href="https://apps.apple.com/app/id6835479495" rel="noreferrer">App Store for iPhone<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      <p class="free">Free to join. No sign-up or chat.</p>
+    </div>
+  </section>
+  <section class="notes">
+    <article>
+      <img id="tool" src="/welcome/music.png" width="72" height="72" alt="" loading="lazy">
+      <div><h2 id="extra">A quiet place to land</h2><p id="detail">Just looking is fine. Choose a window, turn on the music box or leave whenever you feel sleepy.</p></div>
+    </article>
+    <article>
+      <img src="/welcome/lamp.png" width="72" height="72" alt="" loading="lazy">
+      <div><h2>What if I’m the only one here?</h2><p>You can dim the screen or listen to the rain. A window lights up when someone joins. Lamp keepers are animal characters and are never counted as people.</p></div>
+    </article>
+    <article>
+      <img src="/welcome/clock.png" width="72" height="72" alt="" loading="lazy">
+      <div><h2>Make it your own</h2><p>Choose an animal and a nickname, then decorate your room. Other people see your animal and nickname. Sharing your room is up to you.</p></div>
+    </article>
+    <a class="again" href="/app/?lang=en">Try it in your browser<span aria-hidden="true">›</span></a>
+  </section>
+</main>
+<footer>
+  <span>DonPanillo</span>
+  <a href="/privacy.html#en">Privacy</a>
+  <a href="mailto:support@yonakama.jp">Feedback and support</a>
+</footer>
+</body></html>

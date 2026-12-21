@@ -1,24 +1,88 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yonakama · 凌晨三點，還有誰醒著？</title><meta name="description" content="半夜起來餵奶，或是趕工到深夜，點亮自己的窗吧。輕點另一扇亮著的窗，就能送上一句「辛苦了」。不用聊天，也能靜靜作伴。">
-<meta property="og:image" content="https://yonakama.jp/tw/demo-room.png">
-<style>
-body{background:#100f21;color:#f6eddc;font:17px/1.7 system-ui;margin:0 auto;width:min(90%,860px);word-break:keep-all;overflow-wrap:anywhere}
-nav,footer{display:flex;gap:16px;flex-wrap:wrap;padding:18px 0}a{color:#efcf93}strong{margin-right:auto}
-main{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:5vw;padding:4vh 0}
-h1{font-size:clamp(28px,4vw,44px);line-height:1.35;margin:0}p{color:#d4cbe2}
-main a{display:block;padding:12px;text-align:center}.store{background:#f4c777;color:#131123;text-decoration:none;border-radius:32px;font-weight:bold}
-video{display:block;width:min(100%,285px);border-radius:22px;margin:auto}
-@media(max-width:650px){main{display:block;padding:12px 0}video{margin-top:16px;width:65%}}
-</style></head><body>
-<nav><strong>Yonakama</strong><a href="/?lang=ja">日本語</a><a href="/ko/">한국어</a><a href="/tw/">繁體中文</a></nav>
-<main><section><h1>凌晨三點，還有誰醒著？</h1><p>半夜起來餵奶，或是趕工到深夜，點亮自己的窗吧。輕點另一扇亮著的窗，就能送上一句「辛苦了」。不用聊天，也能靜靜作伴。</p>
-<a class="store" href="https://apps.apple.com/tw/app/id6835479495">在 App Store 免費下載</a>
-<a id="web" href="/app/?lang=zh">先用網頁版試試</a></section>
-<video controls playsinline muted preload="none" aria-label="選擇動物、布置房間，點亮自己的窗戶" poster="demo-room.png" src="demo.mp4"></video></main>
-<footer>DonPanillo <a href="/privacy.html">隱私權政策（日文）</a><a href="mailto:support@yonakama.jp">support@yonakama.jp</a></footer>
-<script>
-const web=document.querySelector('#web'), url=new URL(web.href);
-for(const [key,value] of new URLSearchParams(location.search)) if(/^utm_(source|medium|campaign|content)$/.test(key)) url.searchParams.set(key,value);
-web.href=url.href;
-</script></body></html>
+<html lang="zh-Hant" data-topic="open">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1020">
+<title>Yonakama · 凌晨三點，還有誰醒著？</title>
+<meta name="description" content="半夜餵奶、哄睡，或是趕工、讀書到深夜。打開 Yonakama 看看誰也醒著，輕點鄰居的窗戶，互道一聲「辛苦了」。">
+<link rel="canonical" href="https://yonakama.jp/tw/">
+<link rel="alternate" hreflang="ja" href="https://yonakama.jp/">
+<link rel="alternate" hreflang="en" href="https://yonakama.jp/en/">
+<link rel="alternate" hreflang="ko" href="https://yonakama.jp/ko/">
+<link rel="alternate" hreflang="zh-Hant" href="https://yonakama.jp/tw/">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yonakama">
+<meta property="og:title" content="Yonakama · 凌晨三點，還有誰醒著？">
+<meta property="og:description" content="半夜餵奶、哄睡，或是趕工、讀書到深夜。打開 Yonakama 看看誰也醒著，輕點鄰居的窗戶，互道一聲「辛苦了」。">
+<meta property="og:url" content="https://yonakama.jp/tw/">
+<meta property="og:image" content="https://yonakama.jp/welcome/cover-tw.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/welcome/style.css?v=9b2d4bc1b1b1">
+<script type="application/json" id="copy">{"topics":{"open":{"label":"睡不著","title":"還有誰醒著？","intro":"有人進來，窗戶就會亮起來。輕點鄰居的窗戶，就算說不同的語言，也能互道「辛苦了」。","extra":"想靜靜待著也可以","detail":"看看鄰居的窗戶，或是聽聽音樂盒。想睡了，隨時都能離開。"},"feed":{"label":"餵奶、哄睡","title":"又到餵夜奶的時間了嗎？","intro":"半夜抱著寶寶時，看看還有誰也醒著。單手輕點鄰居亮著的窗戶，就能說聲「辛苦了」。","extra":"一隻手就能操作","detail":"選「進入哄睡樓」，再點「調暗螢幕」，就能把光線調暗。想聽聲音時再開就好。"},"study":{"label":"讀書、工作","title":"還在書桌前嗎？","intro":"趕報告、準備考試的深夜，也有人陪你一起醒著。輕點鄰居的窗戶，說聲「辛苦了」，不用打字。","extra":"想專心時，聽點雨聲","detail":"選「進入熬夜樓」，再點「聽雨聲」。開著 App 就能聽，也可以安靜地看著窗戶。"}},"demo":"示範 · 輕點鄰居的窗戶","messages":[["ja","對方收到的日文問候","「おつかれ」が届いています"],["ko","對方收到的韓文問候","응원이 도착했어요"],["en","對方收到的英文問候","You got a cheer"]],"replay":"看另一種語言"}</script>
+<script defer src="/welcome/scene.js?v=9b2d4bc1b1b1"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><img alt="" src="/icon-192.png" width="40" height="40">Yonakama</div>
+  <details class="languages">
+    <summary aria-label="語言 · 繁體中文">
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+      繁體中文<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+    </summary>
+    <nav aria-label="語言"><a lang="ja" href="/?lang=ja">日本語</a><a lang="en" href="/en/">English</a><a lang="ko" href="/ko/">한국어</a><a lang="zh-Hant" href="/tw/" aria-current="page">繁體中文</a></nav>
+  </details>
+</header>
+<main>
+  <section class="intro" aria-labelledby="headline">
+    <div class="story">
+      <div class="choices" role="group" aria-label="你現在在做什麼？" hidden><button type="button" data-scene="feed" aria-pressed="false">餵奶、哄睡</button><button type="button" data-scene="study" aria-pressed="false">讀書、工作</button><button type="button" data-scene="open" aria-pressed="true">睡不著</button></div>
+      <h1 id="headline">還有誰醒著？</h1>
+      <p class="lead" id="intro">有人進來，窗戶就會亮起來。輕點鄰居的窗戶，就算說不同的語言，也能互道「辛苦了」。</p>
+    </div>
+    <figure>
+      <button class="demo" disabled type="button">
+        <span class="scene" aria-hidden="true">
+          <span class="wall">
+            <img class="floor" src="/welcome/floor.png" width="1080" height="450" alt="">
+            <img class="actor me" src="/welcome/open.png" width="320" height="288" alt="" fetchpriority="high">
+            <img class="actor other" src="/welcome/neighbor.png" width="320" height="288" alt="" fetchpriority="high">
+            <img class="letter" src="/welcome/letter.png" width="110" height="100" alt="">
+          </span>
+          <span class="who my"><span>你</span></span>
+          <span class="who their"><span>鄰居</span></span>
+        </span>
+        <span class="prompt" hidden>示範 · 輕點鄰居的窗戶</span>
+      </button>
+      <figcaption id="result" role="status" aria-live="polite"><span id="translation"></span><bdi id="message"></bdi></figcaption>
+    </figure>
+    <div class="actions">
+      <a id="web" href="/app/?lang=zh">直接用網頁版<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="store" href="https://apps.apple.com/tw/app/id6835479495" rel="noreferrer">到 App Store 下載 iPhone 版<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      <p class="free">免費加入，不必註冊，也不用聊天。</p>
+    </div>
+  </section>
+  <section class="notes">
+    <article>
+      <img id="tool" src="/welcome/music.png" width="72" height="72" alt="" loading="lazy">
+      <div><h2 id="extra">想靜靜待著也可以</h2><p id="detail">看看鄰居的窗戶，或是聽聽音樂盒。想睡了，隨時都能離開。</p></div>
+    </article>
+    <article>
+      <img src="/welcome/lamp.png" width="72" height="72" alt="" loading="lazy">
+      <div><h2>如果只有我一個人呢？</h2><p>可以先調暗螢幕，或聽著雨聲休息。有人進來，窗戶就會亮起來。「守燈人」是動物角色，不會算在人數裡。</p></div>
+    </article>
+    <article>
+      <img src="/welcome/clock.png" width="72" height="72" alt="" loading="lazy">
+      <div><h2>佈置自己的小房間</h2><p>選一隻動物、取個暱稱，再佈置房間。鄰居會看到你的動物和暱稱。要不要讓大家看到房間，由你決定。</p><details class="clip"><summary>看影片，學怎麼佈置房間</summary><video controls muted playsinline preload="none" aria-label="選擇動物、佈置房間，點亮自己的窗戶" poster="demo-room.png" src="demo.mp4"></video></details></div>
+    </article>
+    <a class="again" href="/app/?lang=zh">直接用網頁版<span aria-hidden="true">›</span></a>
+  </section>
+</main>
+<footer>
+  <span>DonPanillo</span>
+  <a href="/privacy.html#en">隱私權政策（英文、日文）</a>
+  <a href="mailto:support@yonakama.jp">意見回饋與聯絡方式</a>
+</footer>
+</body></html>
