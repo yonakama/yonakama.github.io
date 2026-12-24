@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--
+  友だちに送る招待のリンク（https://yonakama.jp/i/#n.ABC234）を開くと出る、1枚だけのページ。
+  ・あいことばは「#」より後ろにあり、サーバーには送られない。読み取ったら、URL の表示からも消す
+  ・外から何も読みこまず、何も送らない（下の Content-Security-Policy で止めてある）。計測も入れない
+  ・og:url と canonical は付けない（共有先が URL を置きかえて、「#」より後ろを落とすことがあるため）
+  ・読み取りの決まりは src/invite/link.ts、棟の名前とボタンの名前はアプリと同じ。scripts/test-invite.cjs が食い違いを見つける
+  ・絵は assets/building/floor.png と assets/windows/cat_sit_awake.png を重ねたもの
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1020">
+<meta name="format-detection" content="telephone=no">
+<title>よなかま · Yonakama</title>
+<meta name="description" content="夜中に起きている人の窓に、灯りがつきます。A window lights up for everyone who’s awake at night.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="よなかま · Yonakama">
+<meta property="og:description" content="夜中に起きている人の窓に、灯りがつきます。A window lights up for everyone who’s awake at night.">
+<meta property="og:image" content="https://yonakama.jp/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1020;
+  --ink: #f8eddb;
+  --light: #f4c671;
+  --dim: #cac5d8;
+  --moon: #ffedbe;
+  --panel: #22213c;
+  font: 100%/1.6 ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+:lang(zh-Hant) { font-family: ui-rounded, "PingFang TC", system-ui, sans-serif; }
+:lang(zh-Hans) { font-family: ui-rounded, "PingFang SC", system-ui, sans-serif; }
+:lang(vi) { font-family: ui-rounded, "Segoe UI", system-ui, sans-serif; }
+:lang(ko) { font-family: ui-rounded, "Apple SD Gothic Neo", system-ui, sans-serif; word-break: keep-all; }
+:lang(ja) { word-break: auto-phrase; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  overflow-wrap: anywhere;
+}
+main { width: 100%; max-width: 440px; margin: auto; }
+p, h1, form, fieldset, legend { margin: 0; padding: 0; border: 0; }
+a, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+a:focus-visible, input:focus-visible, input:focus-visible + span { outline: 3px solid var(--moon); outline-offset: 3px; }
+.brand { color: var(--light); font-weight: 700; text-align: center; }
+.art { display: block; width: 100%; max-width: 372px; height: auto; margin: 8px auto 0; border-radius: 22px; }
+h1 { margin-top: 18px; color: var(--moon); font-size: clamp(1.44rem, 6.6vw, 1.8rem); line-height: 1.36; font-weight: 750; text-align: center; text-wrap: balance; }
+h1:lang(ja), h1:lang(zh-Hant), h1:lang(zh-Hans) { word-break: keep-all; }
+.where { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; font-size: 1.06rem; }
+.where strong { color: var(--light); }
+.where b { letter-spacing: .1em; -webkit-user-select: all; user-select: all; }
+.sorry { margin-top: 10px; text-align: center; text-wrap: balance; }
+fieldset { min-width: 0; margin-top: 16px; }
+legend, .field > span { font-weight: 700; }
+.rooms { display: flex; gap: 10px; margin-top: 6px; }
+.rooms label { flex: 1 1 0; min-width: 0; position: relative; }
+.rooms input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+.rooms span { display: flex; align-items: center; justify-content: center; min-height: 54px; height: 100%; padding: 8px 10px; border-radius: 18px; background: var(--panel); text-align: center; line-height: 1.35; }
+.rooms input:checked + span { background: #453a4d; box-shadow: inset 0 0 0 2px var(--light); color: var(--moon); font-weight: 700; }
+.field { display: block; margin-top: 14px; }
+.field input { display: block; width: 100%; min-height: 56px; margin-top: 6px; padding: 8px 12px; border: 1.5px solid #6c6488; border-radius: 18px; background: #16172b; color: var(--ink); font: inherit; font-size: 1.4rem; letter-spacing: .14em; text-align: center; text-transform: uppercase; }
+.field input::placeholder { color: #8f88a6; }
+.wrong { color: #f3c1a1; }
+.wrong:not(:empty) { margin-top: 8px; }
+.go { display: grid; gap: 10px; margin-top: 18px; }
+.go a { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 18px; border-radius: 28px; color: var(--light); font-size: 1.08rem; line-height: 1.4; font-weight: 700; text-align: center; text-decoration: none; text-wrap: balance; }
+.go .btn { box-shadow: inset 0 0 0 1.5px var(--light); }
+.go .main { background: var(--light); color: var(--bg); font-size: 1.14rem; }
+.go .link { min-height: 48px; font-size: 1rem; text-decoration: underline; text-underline-offset: .25em; }
+.go a:active { opacity: .78; }
+.hint { padding: 12px 16px; border-radius: 18px; background: var(--panel); }
+.hint:empty { padding: 0; margin-top: -10px; background: none; }
+.notes { display: grid; gap: 12px; margin-top: 22px; color: var(--dim); line-height: 1.7; }
+.notes a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: .25em; }
+noscript p { margin-top: 14px; padding: 14px 16px; border-radius: 18px; background: var(--panel); }
+@media (max-width: 359px), (max-height: 600px) {
+  .art { max-width: 270px; border-radius: 18px; margin-top: 4px; }
+  h1 { margin-top: 12px; }
+  .where, .sorry { margin-top: 6px; }
+  .go { margin-top: 12px; gap: 8px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <p class="brand" id="brand">よなかま</p>
+  <img class="art" alt="" width="692" height="312" src="data:image/webp;base64,UklGRuIpAABXRUJQVlA4INYpAAAQCwGdASq0AjgBPnk6l0ikoyooJhSLKUAPCWduLcU7Z6cUv+P6PElq2hazVQZH0Os2LtO7Jxvh2ungVvU1/d95vzqG7DeulQd/nhtHifOQedRxB1UK5OKj526kCT+AqHwPnbp4kj/JXwMbKDxz+dupAk/nbaXMnfjuLrHhjXGj3dyO4lHKSKJbIV8iaTSbRSiJVXLXtTdLcshvYLM3iWXYk7g9hH/p3SzKIUsg5uxdDmcqLoOkz1DQtYW/hqq8BQnOJID2cYrxjT6H/wtXa11ErmwWQNiLgM3Rxy2afJqYQi8ShvB774uywi1kErmz/A5EaC7iGeT2F37tw8r1ZqGUNa4IIyQDQnV/Rl5UPKTomuDYNo/NFd2Chbdgdb8WQIbwcG0kOPdDa2RLUqwnhTN+hw4jzEobHbPC/2s4GslDds6rkMy83yxz5pRbGRskpMz7kEI9AnjdfiP74KAjNitgKcPPBrjWWHs5CHELk7yOEp/DgekRPtcE7SqVZCrCsAARlnsTK8xeavDttQztDhbv7bb5OKlJtyVy9rfQc+uw54S4hco/dwCE0OaTA6Hu0wUPAlOWLGti1MClhlgsgL60/hUd+y6qbwrTgrkJKi/OYMlpre3iqKP6IOmLeve7iyeUpNnUYltnDgknK54EOVmoWaICWX/4DzzR5+lapIai242HmuGXqFPilHOL5bI5ad0qJolY8/DDmwFEOsxmUNl9CbF7k3BwP5PsUNKYikhmyUCkD2dBpdrouPBavK19pcQpHPusYtRaXN8qRL5p+dC9HTQSfzHywAFk4JHCIn0Q8HD+hOdToid7ACzl9XASfmr4yywyWsfk9cFztQEwml06zsM5ii6ctrmtBHWbIHSe3c2akl5npSvlhQfGOuh6hSzsbF1mwY2paFTJFuWTRCcbKDU/McBD1E7wQfpL217bK1OqqHeYap1olp7ueX+0gF1BZamRQgx3HkejMnXW2ayCT0WuGaPnQJaoAffoP+eCRrq3cLlzJYH4YjeKPEoSzTj9emkbiOAUfICW7gs9qA4XDTVZrkbc8J5dqtJgxFgMglN8Y6J5z/hnjPLX+BQK3V/RXTVvo2d4TX/d30CI0Uqg/akJKrbEsWvW3bL1k+XCzBZBDmXdHdKlsd5OEgBmEIZl40gaXzgy7XXD/YXfiQuNPO8xvgNyycTaEhpj9Z3B9JtagxhfLxo5c3/O3aaBo2P6kEzr4k37//2G8GERusBzMs3HeY+FwjEDla+LW5ppLHZg4Nw8eAQnz59eGjxQt3S8RjFEI8KxZlg8P/qYh4dxcI5UIsrlIxph+nZm2JsjIFYklPTkAR73OgKIc9PZgvB0D4pm5x9mJRbNjUg7u5XSXeZfBCCAyQ9SHrq1E9XQ5vTe13EDtSD1DsN9wAMuJxFBomScVom/1EKSSB9N4CV+ePR2WW4vGKM8aIYrePLEYR07yekfjDFwtUgPJnkIYyd5tMXEtagjhsy6VSioHxVgXj5fOtNaF0hCNhczloluofruHsWo71HeqGq43y41wLD9dW52/USlhCE+lOozHzNxvX085ShTiGdtJK5EEtwfped4CLXY/azIrlRI0jXULshKFDa88LDDesyMl9jYQTdvXFgb97h4O12FIO6jX5jPJOQcGxe9ZlSD0fWrcK8xCLJlvFA9BbTOQyEmbSf1Qv3Mo6n8ZvNl2SGTbZTLlAuQxnld3kN8Ui4FqGzhiuRDcUYIt9NYvkczoJhWm/OMOwxtPkyQ7tXeJoykD20h+YJpsU4ZU2z8FaCNxujzFKIbH1ZKvECyPNzY9EOq0GhJ/VGCpiJzVo6gjfHRb9cgreZCJ0P9hulwcvFDBnGMmx3iE+Nzq6PgEWNw9IICj8yMCRXtAs22lJGzXyYEGaCw0u3DgpXSv+0EXEVzhjuZG0QUGevBLB8LFDmwyhFNjrov1SHHG6RFctLKwMMfekwR1NEdZLTiHsD6QUHaIWavxM+qNG7f35UKUlQvszBiSWvxvBvSqUhXlW6D3d0BR7o6+r8fDidkXjerdKmeu/SrRXw/GWm2qO+hOwICBaEE4EsYgXNiSaXuasAXw6TmyDu77oTPA9/JYx21BHdWEoMvxTK2NneL3V638/eHB1jfs3kWuy+VUfPc/MrKFHA6Melf6IBEzeXMP0K4sGVrT74CwNhcOSO5RUcPonBDznlpORAnh/E7R4xYcLU6j/tZOuDx0a5NT02nooLgh5DO2wDge++3GGz9WoKjUkoLJVGIksH8Io0YyZTXgU4bEkP3rQnPbdG3EyC9zB9tIEDA2rj/yH+VxLSqYgxxdOs93nlim6aDtdO/efJJOXrOAVPdqUBb43jAB9kWNTr3XHtJ3EgGiF6eUX3f1w2ApldMqM6R1af7LMtN3wua2Gv9EiYLnAIXp9gkm6sbsD5k/5SzZrNgiBFXDZGaCIKb/YUyi6/lbbEnf/taTlNTu8AZzvluMwhswPj6fT6TlSG185tnnx+DdZUibmJFq/IMtN7eqAlXpOJcXe2X9I1RkhdkJjv4GmjYeTdBvi2LdlQVdvBHeT0vkdURrchO+c3uEEQKs6g1JlRLU3v1V+IFura3Xq/hJ42s5VHbCtX9TdDqsBGRXw5fd2lZl2V1lR65vkJ6phw8rSzbqjRgc/8fMc1ndzfJcd5PaewGcVfIIcwVNdi93QLCqnMY9kSTMK/4q0yAIk6auS7AutMqVjvpWAgnhgoyetA+2CfXhSE0DH/AEt/sBsc7OT6xW9AqkeblSJhTyY7zfR9kJ9o5JOx4XFZvek20XtzPME7YG8Y7zHLM3humnRD7MZuGJa17cvJzm6AwJDF6Opup0EvubVECr+GovJTBhvR2K662UwAA/vRVP5gi9+1vrlXP2OEJoRkTC85Zj4areQZNyRQz6BIL1A2puN+FuRYlRzdcNf1kVhAUnqNWynch2xL4QNHoNouMN+1QQP40Hv0gEdaK9pfbdpd3ym0fwPN7oOf8SY+WUyLRJq8xJm72192wysomNTStlO1X3i4sVFrMSgApxAsgW9nH8k+kQ2LbF9p+s7DymLp2PK5ZC/VYsJu9b/tNPtiOEJxK86sx/WQbYJSXmBFitifbxnaq7WG5pp1ZUDc/EbnAqQPgMFH/zRC1mg/lyGct9UIMuIS8GjUQQYQwFj2YkJGVUH4vxQu3DwkcRkQ1TreTOZ4qtTzHZ220fs1Bo9JDoirIfjGvQ+DLKcrAsyOj+SM4gXmRyxT0Nmm4pzDQhCW6zgAACH9GBo+Pbc8gaX0B/LUzhTGP0wL0nZQBOtZOh655EqKw1fxJihj9c18H/ailziTQv8hidB9HI9ka3il5DpiuTE9V0ZyVIDFCx3l6Fe/VRy2OkB8Wddyjoq0lmwGNXVGVCo2cjN0TJg+I5VBTXyW6kIVnKkwlmzKkZ3TxAyvKzkkwp7H5bU/P4/bBP9HbyKT39CrC6DRO0r02taSs7BIGpRbRWmLKl7zrFLgHflrq1aCD4ngw17sshl1DkqIwFkl1bwgEmr0wZq32b+RJEX9E2FFlMN8HX3+2MWvwE97mKzbpCvq0PoTdxO0iqe3MFM3WyOqLTh+AqFdmcbN97Y7lmGVJ7DnEK9+lXeS4Jw4MHvYryI8a1LuaJ+dzdV3FWxXg+h/Jf2F5hPV9+6e1g5/keYzmU4jh8Iuk5FXWfnPpjdUFOcwl4Pnz8+CpHVQHff0vj3uXUMqivgcZMOeN8f9uCJj6mwS5m2l2gZc6khpQ6Or51krMN7fwAuUmUkyjkDUDNBbq5sBznwG7LiHH+KzIm5a6qg6Ag4uoVnPlpxfmhFf8/6/p0rDl6KNZoQZAzS8e8IbPS3IlIgA9cpCdwP1CaDAIRGKMTFFgJMQMgbJ8QsvAXtSk2r9fIfEGKGk5HbiSbfVywGeRDrIIbGqOH4Fga1mbsX4s9evlj0zqIJ1B9YO8aqy3figEzRsRo405ahZtSBwKR88Y8ryWcIsH8H4UVH+IM/t0WRoLFe1r+FNweVuBZJSYktwNjOgaRRVl4FX0T0nSP5+fcKOncB6PvY0hJhD5lEYF49vrYX1HGajAjWqIp2xulIhzz51esj9xuB263W6fIWIdtvaYGkUswqCmVwdBLaZKoMYPu/ffkmejwtGIXn2N8MDGz44Oj0ZTTzYObzLmgoSeSXUlGcXwVmnTNwJBjz9/486T1gpDXpBWO7K0H7h/Nv35foA/EwgoBIS8o2DfMCR5Vvv5WqW//XRuCFz2I5fItQ9ODg/bkjgRYouWsVxY7vVU674+xDvxV16XLIMOFZXWNcULFh8hYrjp2g0fDyVpMkLi4V1a4SS2LCXWc2vcITFULkdwVFjzE2y/3Fw8pgtoB8n6GNab/PEbdRt18FRG3VWNKtv7aWyU5a7EzYBzr708sKgAksCOyhrmQVZKq/8mCPgO1FZAQRaVhtTZcvI97FlYkMn+RJ4SPshSPclwsFVN2mHqZ+QGc4gsD8mDYRj1mUp9D2G5yII597Zlp/WQZw/sRHrR+VzTUA1uZRI+YaSFyYlZ6fp7l2tQL4oUUT2vtGGnSy16m7ha2fzWbLDy4uYPBdeUoGV8N6DNlX9nXZL3mBf/Ef6sRwANNLJMvePjVq7hnb0EwiOqgHwiAgosAMWUUKmf37i3c2B+/qsAGGH+hIkllSddV8y0km1aj1jUQvS3F0KWKbIKikI3YvSae06+UqWabxbNExfIIYn7U5/EvrqnOWOVCYW9r+/7BZvLzGGSj4nmydv+t52D/sZn3ykp9SEWvIs/0uIRfFlMVNQvMJm1THoFBD/J/j4VMNFkKOhEKQwq6FafvNCcqZGvE0yjmSQIQZsYOoU+YSKCIj4CROGfSgDpXZ3NH9x5GL3hssUnIsvd5ikUBHpCwcexSkvAb1W5lsUuno43ARxpATHpHAcQBfwck9pTGiqDyJB4V0PsLL4joCRNYSeQVY8QklYa1xHHuPqcW2az7WQPxfaO2FMr3N2uqTnP05IWL215F7I6ScdiVTgbIlNckIpgGJ28lAmFJm0tppiQDmVp9OV5tUSCGK/7ESh/0AmK+QkHF7kjfRzLiX0b+rM57nb5VfmgFm4qymvAIgTTA0AwlGMTA/AzYCTObCbkg3meGSHEZ9YH/XpRK5YTTEcv+bGlshKUy9ljzN4q+Tdfzry4rsEas+50raZfy5msOjHjXGCDSCd0gq0O66RsScsxl5ilYbC7jhBRv0JDsLVwW5BgowCikL12mQUrXjqUuqc0uatXJo6oBDcGsC5N5W9VClBMvUESWk3ADI4yp7KYd6viucfi0DQs2GyDPIUrBcwPXRz+s0xIB/iZ9+vlLP5DnGmp8NTCtNE40PXqph4xZogaN8Wt29lOLEGTSIIgUAZqu76dyotwCHF6j0DG51WtI/E+Blz1vy4dtBFC7VkTgps0lVoYLi3pxw95IafNzFa/6+a6O8zwZGR4TYGOskb9iDokOfYNBUSJLFcQJ+G8wsR4v5E2/xYGLUzU3pEIRy61HF6BEWgolARpMTagiojsTVOSGqsh8SiOTYsKfc2u3WtMRydN0BZaERAbAb6hAhvp1FNcEyXQK1D89rd9tdlNhSPad97X4M2nrabh+Evea9S5KYCuLOKGeAN/6arU1uA0XmlDYp9XCnavjU+0tmpWJNaxZUxeoQLaCsVU3faP82JBqRcdqA7RGpu7E6r2mLLaciTXKWoukd/VZQqr6ZETt0ii5WezkqHHJ8Kk4asAYtOz975vQZt86MexCVdeKPrneLVDIfUgn5rlDjlZvTY135ypdd23Et5TZIh345GZ6YzakzOlaIUgZfrz9mx4O3ciEmciA7aK5KveRvFXimHnKwozy0HVvlJ1km+akGQJTVjbcmXj6nkfG5zGmkafnl+iNYz5S2YCUXEaDEhOFZjHTh1GfRcvUPl3a8+/o3FbrLsjXlrmgli6VD1A/Qr5Y2KUyPpuXG9UFMRz/mZTItx/AGBF+/rLulJ5H4znGtX+qoCsnRiL24neFvCQ+xRpYdTzqVyPgnq3bWBhuyZqSq6Arm+GMJ/s0xFpb+K+Udx2UPhrilAUT6b5SLCAgUtLzlyYZGp0nE807EGCu9HoOTMtsw21e528CLfSRW16xYYd4Az2CAOsW0kii0hkhFKRuAb1c6bgqzu7mbxUgYUKCNhZJfUU8IFS0eHvnuFGs9uc/KhIXwfLVlNW/ka6JMAbAT1pd6HaR7+Ef1yDveLN4DMpxNmO9CaSV3BdsolIuc70pn17PHyM9JWEezvaqNDrmz6mGnXQ1OMDqha6DoKNcdkAS2Dmh9CcVp6fWyFXmLkmHgq1VYeQLs2VbaXzdesr2D8runN1xO0dP8pSEZrLHmo2VfTMMwwEizvBcX8YQLk0Z7nMX6yVNGa349jGsGLPzR+WGole0TXkzBc1o05PT53fzZcXI0qgAbUrvpeHtRxA/oEklkV26ThXvv8+8zJrvqMT6S3P4UhpxA2c+p2hjNiKj5Z+Z5NPY/ppDFLZHnbODL98qepkXqospE4I4RTq1/SSCRqFcgfY4WjLj4kmb06dFYuP03y9C2nWiVhKLS6daUdNna32/73nwWP7A+P0ghgH4ovYTDze5Lw4qsNAHUl7ROyG5j/fTjLIHJ9FgBq8dRMij+gHigVp0teCIupuPF4LLnlbmaApqE+i90vfLCBqU3elXAOLfOqJPEUYJviRyktoM7vCZcnfCrZ0y2nLoUMGN+qV1HwUo4cpTQCmR75jgHNSvBEfe/SmGXbp0S82DQjI1i3VSUy2NxxgbACzVxyE5C4AJ62Txx81YHe+zFZMiC3kyGuZOOBKMFNi+bzaC1evrfV+NsAdpeR7D41LvHCkzZmLHTaIi/kc0iNoUJLUWH+mr9KyaCORugofC8ERQhSeKbQDERF4UPyHDgoemHBNwEJPCIoBSZ0qw+kTtthtYZiGFo87tHRGwnkiw1oO43/L9CvoW+qqIFFGGoAf7mF4wwUhvPlck2B8utDsgbetfUb1RWQ2DV76PocENgA/JE+na6djtLaaGJDL31uLShJWOYcdH/diHQNCVzxCUWItlUIE8p6KHB49FrKnUUHIOiulUQx53r+sqNUDgUaqLKImqMZfV+KsiaRbZY10D7uZ+E2iA5IL/AMVErlCLMwUKcmT5SzaDmWUr+gxZ77Q/XChGiWtpTPhim0Qg1n790Kkpql1MPA3oPQ3v9HkYoumaevC9g9pJqDv9lXPcW4edlwazCAxuBr16kXsUZjtOEtuy5C6bytCKuyGUC/fARHZl6I8MCrV0cj9zXXKQ6j1KEKmg/NiYur5o7UgBUvjYrlEV33IRx2GR3jrb4aFaxQysuiblCzPRQse/iWSuTy1g8OQEKDQWjGPGSSt4Q+dI5ZytCNya4u8Anm51nD9GRYKKQ4daErEAD/arjFummULda/4KSfb3tagMa6UfqyuSvRwjujGdWLbCKe6y1b6FXIIRXRiIQ0gAADsaDumDPdj0Q1WzI/CJ373Q1k5le68M1PV3eaJZQo2TSVrqQlozNgxLkhF1TPQAony3RxmKjwFGNBCAGjHOC4Ut9ovXHqc08r+uqeGuRx2V2pTRC6DWtKipgbEGxIEqWVQ06qwFgBiE5/C8lZaFZ9cANF7zmJCEC05M/anfUDZfXhUZTIkfOYySoKBiHJGpCHPsovezSXFP7cT7pga59+R8zEgi+1dF/9tphfIDdNEIxbCS1OK7u64ozIcZG8Z3UJF6Xz8M7gf2LPrOnysKMPFvtWFT2jHhDQPy5zbVdXh8qVAuvI8m/18uZGbiYtNiM6nIxMAUM4Husomw5QujePbITPe+xvkQs4JCmXtkPIYgwxlxuPPJ45KDdeWmVPJthiDRt+nCSvx7q47jOtuQAnSDnJApuxqnAzcBfZ5veCTOkaLN0WmDj1HD3MWzhG55w0uW38FIEA/ahbP55DS9XTI7erBUDHwe9EQbmdye2vyQFrB+yfLqA62IfY9C/1SKmn1U4JdxLTHClS1oc8zeSIzNGJXpYTmWEXkyXuTVO9wjLmVg4XrQTPtmGeHFB0VsKhRz8NBR/04JD28DlW8n71lkkCC87piUw56kwOKaVIhMb4j2x+/xze3rd02QpDSqP8rot1yu/luWtJBlONWxGkjOZwdi7zcoIr8cnZnimsXU/vDTI4CQgNlZy5S92UJ7XRrC1vrT9eQEpgn0qjgvw301lQQQbVi/cnmy7mnJXi4i4DJI2e/GZRfSRUsoza/lVL90CxmbjhoupyopgOiL6A/iW4eGC6mpFUsqSATHy3mpedZzHvnSyrg/dETgGTOFCwFBuRojMLbhjOv7RIP1Z3L5Lilr3a6yZDIaQ2a3JUYJR16RYQDj9O10byOuZdODpiXmSWqz5QsGvUDkIDbQTk0/00G36UgMqeBWkVy5fmxGST1403ZbHIBRPLevdjDjR/xYpI+s2QUPwLV8cLI2+8wuOkaUjzv0a/mITXpwOWETjww0LVwPWJ22ZeHaf9zjeKqt5KcC2MLkkMNzIilBgOCcWqbuAlYDwZ0zB6pxiDpjDLiFXUJMQwrs3s+Mx+MQ1KKA5A+OWRGd+CAD6Glb48c+zmJfZ6WOx0HEquJXhtPfpjeYt+oRPkKyypUG2JDLYhJKOWwmveaUrz8ih6zQA+AikbW0+XHijS0RvuyYODqa+ABiCLv7Frq8pbabmsbx1H5gJb7zwDiuBGifzGblKSB7Yu5qJiP4v4zpyaQ6blmPt+m6GsFpWjcErrVcudtsqu/NTzzbbItr1NMHbTJrWj5MaKRmiqAA2rqjKxiU29EK4fI1jjPoY4hFCqVyCtTby4q8ifaV7PDWCYm7z/oCIAzCVz8tKfFNrWegeRaweWJbpPgTfUazGSfVud6p+0hwgyEPTQOso4DLHKuDr2+Vq4KhSvVUWMPDcKk59KQsdakMUOkt9Y3JppbQDubbA67gn6u2UMeWiEDHt21bpu76o98XO2uhHT/DiZQH/nNN22lkIJPoMugVBshoe1Os9ioHgYkD3OZ4i+YGHEqU+hzBuFunWrUnFJPtApKVQgBd/up/hOTjIsgQl7hZVv81qQu9aHOZMbHllIfJpgR0ayjrsmC34etUDgj3R0A2NzaiHfEeHJZcYNlU9txcMiCvyOGc3MJnk9Cy19rVLWbkkOYXF2RiJd3ACUIeDteHpHAAHrL3C4Qh0z14tWHWsbpFL4anuvKNst0k9jql8YUTAA2f/+W3trZBmjRvaNq4nQv7RzIQZwQh0VdrQ3t2Zh4xwWYXbLP64RSQzt5J09WVORNmGWVo4VkJ6qQQbNE8hliJdGSMPHiTmv3CqbsY7+l8xTLFBlXvZqUxuUySMiabiCkRk92/Uv2b2g7Su1i2BZbQCwwCOdatiGXn+HjO/KU4hdR6FxY7+NlTnyqSAyhLtOM2xsOPbDBcHXAa4AQU8YKVTE+vn4PaB6QYk+GnPMXM9cSSQe1fHAUFK7orofQv01wggxhLFU7mOqthJGjufkti6yQgH0o1SYzdm/iJzZFjn61DKJWQ7zcOEE0RBDi/a6w9Sj6V/KKmVcg2ODdaMW00kKgW4tRiWhVrFoggrMddESxi8is0ywtUe1b2wylqk/hK8Gi1psi1s+jQwSSUo74TDaDApL45M+XuJSpOMwLyS0ofK5xJ1TIaZS6n2OpAAwxNYOmhY3QGqyRNq8Do4pyVUfiUcKd7s63/EmIy8b+Zdiv3Cunk92hlSME8u24aM694Zk5VMedrdNU7wl4Nk8VwiHDaVKL/cSuKduaehdTXP9uRY9VxS8I2w1Gn22o36qcWikh44P1+RkMDl0stkvfmVqcDeqgZibXgbN0EKJxSBiDlWJvkrJxGxUK+JXKrqLQ2tRkukNaVrdr0Gh0ip0ktFDAR0E6qkHfUcG3w6ki4KrtceiEmqeXmPVgJ2krHl8wG9YmKJzs5pYWRTNxdnSJRXJhETSQvSQ6MUc2SvMVzlOCyStTcghjCaxf1DH3pM2my0Znmll1t9sv/v5pZzZGaAp7Y9rGaZ5GTzRsn/Ifu9wjk3tN8mSakxv/jhPyGjMeAZpmB9mtR21xxZ+JpSOO8Vj+0STnbIW7FGL8+Y8P8idZtuk4gr33bcWBUNm4nna7n8Bpmp/Bj45V7cWK/TVurUEZ+gHOPXSB0y17IZvlqiBq5LaA3I2GMQcW1pQr5udm1/U+AeOSym1LKZdoPA2tLY4+Twi52rvJS7URP+oHD8nwyW47Rx0r+rD60sY5u825Gu3mZHYsBrdFWidULTEV7lgM3wdJ03jMUXxAka4EUXhACdmgFDvreoyXxjbiBbZokWIed9ubcYGeryxGh4TzguksTp1FjlmhOHJTsXJmYidPzGcDLeldfjEv6Gb8yGS34dRpMV5mvEWNVDjLMJxiRCB4mk86vGIDPxnbLVjJ2RqF5EmOFhz8LA0PFnt896PQGBJgxGCp3sK9pKOHfFCDJ+zL6XegyEInu9lhpA8ouf6DiD/psBZoXXPYzIQCEO6iDuFQauMN/TUZ8wHl81G6l0Fc/2Ihayp5e1wZFjYFjj7h4kXTTPQGCDRJUnRg5j/500n+AeAeT8haOMHhJ8rxTAJnUBNlefgoJAg/akZ4hlUPuUOyEqClW3NmQ+wQtntJf69JrFcOFtLg/n5CXX6mCczlzDoi8FYim/PcZhs/ID2PraP9IwaxBLn3B5d9Cox2qlbtFdRQkPIHk073byfVCBvZXwgPA4rFtfzT7rweAp3sCWqSi7qmUsGncw6clizTujyYNWBEX1N+PpbTePbnh/6l9Da+5bMgIDdDWEWs3jTjGaGx6JTQYmUr7fqTXjC6hKXkFGFYqCzPJxs7/rgNBFNPSqqw1ZVd0zQl0O2R4uPbYqh01MvbNGe+9t9gT8pikcWZPBhD5NcM+RtI7UO3PMTuhYBplXj6f94xaIp14kGnyRJbFZKpPoZUnrI7c6r+6ymitSnpc2PZw5y+fGkM+zESGwIn/4/nOFyKEWaROgFHxFu8gUeaSjpkLDkssoOvRWl/5B2gsGX0gCpYwg0VhLcVE7/ehMO6iFpaeFTCNpaCMyz2104B2TS5VaoteyFOOxWP9qK6CdXVrIQaOCk1bvDXJq+akqo1UGVtQOk0Z0U3CmcJRkXTsf7gMMc8lEBxUZpiepIfBSKkkOJZSY8vTPRIAlS92U77BxDcWG5eQ/SMePzzui2dzzD5QX4UE6QpBI8gSvEiwsejb+NYUPiJG+iHSFybFYTRseyypqQx+3WzM9e9omC9AYrPFEPKK8PjRGz6xpwKu5hlkFLjBGkBeQMhsmNy7w8spkSb7Ilgcmjt73VmXluBLYfebe8uiaEvPTIjG0T+g+8z4Flv02BKShQdbwK/m94Ik6VUTiMm2PiFpejRzq+NFIlcTSa+25Ktatmb0bFh5PdqDCrY0xFzUP5pNe9gPHo9a2w548GSq1c+4WrIdx2qFLwCk9Bbf/QH8GzegOmp2U2sxEK9CCX7dWLJ5FS5zdIB/SEYQZ7YM9lbxbRZjw96pG9C9jknlz4TRMsm265HpwyiuJ6Om4NKldfr2DV06B1BTDMqegdKMwMTk8rZ0Z1VfBGRgcMlUQrHfvzrElaUWN29B/iD8oXa3j892p6pWJa02S7pd1fn6+VjC3ZYcLg5GtU2bi2qApnlh7NHA1JwZrUaBx79kWUOdz/YNwX8ggWLX0cOhcjTazyBPQQ1PTrIMoziUj+/jdDvD8n0162xhWyNu9+p4DoTbjbAlO6kwELzULnt8bY1yyE3vbhGXP5ommO5RTstWRfTdmzYB/+7GANbJ+i+5E+i3CcBeKR4nZyUXiznJzpLYkgTowiqjCwoqYSZ1lkld7oOmxuirKYMabfVJDjRm3HN4HsPtytIsISW9F5uakNicXxgsktGQcw31dCrHMxT41Q1E+UUWQqCuOli4w+qx9Y97pj9G6ZyuuizH/YOI/kEhYZ+iY1sBLoZhibs05DXUe0xx3r9DTuOboFxtqJuOvzgl+px5oegVZaFtwumEpW5p1DcY9mNWeqJytOeLvqXzgw76mfVIPpRJ3W25SknNfQdQFFvZzm/zFuLghocpJviHiBKP5JdBS7MViypQOaIZft7tjg8+mYJ8M9oxnVq3t6cUAoJ3/wOV2u9pS/gK5IFPkQMkhjGK04yNEUrar39oLo9nAJwXZpQW29R8yJPZ78/LOju3RO/MmMI6FEDWPAFw+1KKm19sjApOVflyOrswz+AH54C7GaBRzrMdqbns1/GRg05PRdG9naBzFB1wK20eNqq7/xD5ZAzesU0lNI3VHNdzaPaJQ2OoQu8Mm9tQlqCvNkogTLFoKDzUfUyeuouIIjpwRL6e9AuZavxb7ZtvT1lAeSNwWfOI8kw73pJ2YikbXrvRbMUKVflOxbd6lD2w+6thqgEj5qh+mbHgi3q9hXh+zmabAS109uGgw7hG1KxvBn3B6ovl1vPAtEoZuzW2hbM6RvMHxGuy2wR5HEo5MYfWE/grl6E6oGeqGlk2kmXYFukudQUFa/U4DbnJ/5PrPLrGev7E/zanjpEt67/fP7zvpN7g+dWmTjrbF4VbipvpTWMSgEvRlX8hNZ/cSuXHNOANkCfE/qQGKqh8NQGGx4DQaPonuWq/p9mSe6Xq87Nsa6LdgsYL72RavVBkyfG4do4zyhv8Ezd9/NB9FNe5i8+W/tFwSo4FVloCZrzX67dNmorRhdRzEVAcpoZk5Twvpru22zQuI+5gOpwgllF6bybCvIn0waF9fmJ+jaDnLLjSEDwHGeqF4SW01t4ds/Y4G/4Ogabik/2FNeE3RnjjkwfSxJgi+Tghs3xRfuBxyG8N8R+QtfJJ94n1nmM+YoQrmvTaE+Gg42koHt5qO97UkB0r23R+q76++8W0jUbEcGu+JMmj2d0f5bcrl6x2aFUA0OH0mQZziIG5QLKYyuiaWYD5xrq3sdx8NVme9JHxocgsh4tTByjpHoJwsMOtiVQ+4cdZuIBQ4LP9y0Lu2aMgzQqzBY87fso4VL6H4oZ1ocqFDywHit6/iPpHpdQFGYcumYC5wG9wE4GODRDJ/tFnXdVpBLQypEDYJuUjnQBM1669PeaWs9N3L5HYvtJcq29tHCBBy1lFJCdS2+V391xuGuyFtNHmt0R7633pcBAcl4BHdB5HCUN6przyrekNEq4rTncjf+4ZF7KRk7jnODgMwHXD5bNbZVm7nSRLLgC18MLJgcD9k+rgCiAoKqnR2wtbpguGPcuQkUHdM0G/ZAGlX1mVVpRvY8rW/plWxZ5I/MxZkSvpKAQBQLIhhlYVLdNRXOg+a2awVpRTuOc+enZvltZxacjtZoWBAAtydkQksk1A6tsbRqwM3I2O9v9NNRRtyQRYN5Yq3nBHN0uE28CM3vOQEVmXyH4Am8TDRYK5IHVyTR27GVZIieU91TJhMx5Lr67utVupkJaE/BbF9vKO9xWE2rfGvQoaZjkW9kpPQGKKoKVNhJXz9ezdIAybZ8VQCsoXhfogbwwNB8sgBQQJsZK8XMp+IxyrvHzdzlhpVYi3nPPOrXvhuagdLh3gxBK9+HgX011D+Y/qzPMUTCxoKoMLQK8iJqsTo7FGiiStjQKrt0tIp6HUOr7NNkTMjuvP5F4qxRuzFnQqN0Ni37LuPmQFhBUDg00nQqn3FrhqDjgJ/4Nh5y2MyIXXJa6o1XHUAFF5kJQKJF+qSGn0zjlGa2IEx8a9iA0DlqvkwtGKlTRkClSDWJzW3pC2qj5muaw3/Jd/bUp66pOZikirJxa8vh5pLb9HpAd0eizgOnEwkUDCAHlU0KaqsGy4MtyBh5uoLKy/a5oTcj6F451pVZC7ZDnOZiEvssWflztmI0qHCxqEz7AtcI5LpooJI821CRxRCVU2O/spCmhqTK/LEhS03jXgOfB3vIOCBbvBZDwPPTugF32nScjypt6/vjDRCTi1XvB1MKO/O60NeBYRs9gprQX0jHVG5Tc357rf4I6fNtwUjHKTlpIpOg+OKEv58wvQdROVPr7mb6hs1VOxOgHgKWEteiVeHtWNKNroBIfB0D6wmGdKAHwsnYCJdBpE/abhBv4f+MX+Xd0abL05PhCOqbcNUoKYH96QTR0wvAd5dOmG8nfwyVuTar4jTs1oNqdwIijij/r+fOiqcOBbuiW+uLBIDB/M/JJgGn+gAAKjQAAAOdqmG1XdeSSCWXBc3WtK0DXwslCsQbvV6PVLBIDvbNkDJn+uAAAnzkE6jFuAAFH3An9k7bK4DerrpLKmAAANqiABW/AAH2NngVIIAAAqN/l4AAAAAAAAAA=">
+  <h1 id="title">あいことばの&#8203;棟に&#8203;招待されました</h1>
+  <p class="where" id="where" hidden><strong id="room"></strong><span><span id="word"></span> <b id="code"></b></span></p>
+  <form id="hand" novalidate hidden>
+    <p class="sorry" id="sorry"></p>
+    <fieldset>
+      <legend id="pick"></legend>
+      <div class="rooms">
+        <label><input type="radio" name="room" id="n" value="n"><span id="nameN"></span></label>
+        <label><input type="radio" name="room" id="y" value="y"><span id="nameY"></span></label>
+      </div>
+    </fieldset>
+    <label class="field"><span id="ask"></span><input id="input" type="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="K7MPQ3" aria-describedby="wrong"></label>
+    <p class="wrong" id="wrong" role="alert"></p>
+  </form>
+  <div class="go" id="go" hidden>
+    <a class="btn main" id="web" href="/app/"></a>
+    <a class="btn" id="app" href="yonakama://" hidden></a>
+    <p class="hint" id="hint" role="status"></p>
+    <a class="link" id="store" href="https://apps.apple.com/app/id6835479495" hidden></a>
+  </div>
+  <noscript>
+    <p>このページを使うには、JavaScript をオンにしてください。あいことばは、リンクの最後の6文字です（その前が n なら「ねかしつけ棟」、y なら「よふかし棟」）。iPhoneアプリの「あいことばで友だちと入る」で、棟をえらんで入れてください。</p>
+    <p lang="en">Please turn on JavaScript to use this page. The passphrase is the last six characters of the link (n before it means the Lullaby Building, y the Night Owl Building). In the iPhone app, tap “Enter with friends using a passphrase”, choose the building and enter it.</p>
+  </noscript>
+  <div class="notes">
+    <p id="about">よなかまは、夜中に起きている人の窓に灯りがつく、小さな団地です。登録もチャットもいりません。</p>
+    <p id="nobody" hidden></p>
+    <p id="old" hidden></p>
+    <p><a id="privacy" href="/privacy.html">プライバシーポリシー</a></p>
+  </div>
+</main>
+<script type="application/json" id="copy">
+{
+"ja": {
+  "brand": "よなかま", "n": "ねかしつけ棟", "y": "よふかし棟",
+  "title": "あいことばの\u200b棟に\u200b招待されました",
+  "hand": "あいことばを\u200b入れて、\u200b友だちの\u200b棟へ",
+  "sorry": "リンクから、あいことばを読み取れませんでした。友だちに聞いた6文字を、ここに入れてください。",
+  "pick": "どちらの棟ですか", "ask": "あいことば（6文字）",
+  "wrong": "棟をえらんで、あいことばの英数字6文字を入れてください。",
+  "word": "あいことば",
+  "web": "入る（ブラウザですぐ）", "app": "iPhoneアプリでひらく", "store": "App Store で入れる（無料）",
+  "stuck": "アプリがひらかないときは、App Store で入れてから、このページに戻ってもう一度押してください。ブラウザなら、いますぐ入れます。",
+  "back": "アプリを入れたら、このページに戻って「iPhoneアプリでひらく」を押してください。",
+  "about": "よなかまは、夜中に起きている人の窓に灯りがつく、小さな団地です。登録もチャットもいりません。",
+  "nobody": "入っても友だちがいないときは、リンクが古いのかもしれません。新しいリンクを送ってもらってください。",
+  "old": "アプリがひらいても棟に入れないときは、アプリの「あいことばで友だちと入る」で「{0}」をえらんで、{1} を入れてください。アプリを新しくすると、次からはリンクだけで入れます。",
+  "privacy": "プライバシーポリシー"
+},
+"en": {
+  "brand": "Yonakama", "n": "Lullaby Building", "y": "Night Owl Building",
+  "title": "You’re invited to a private building",
+  "hand": "Enter the passphrase to join your friend",
+  "sorry": "We couldn’t read the passphrase from this link. Ask your friend for the six characters and enter them here.",
+  "pick": "Which building?", "ask": "Passphrase (6 characters)",
+  "wrong": "Choose a building, then enter the six letters or numbers.",
+  "word": "Passphrase",
+  "web": "Join now in your browser", "app": "Open in the iPhone app", "store": "Get it on the App Store (free)",
+  "stuck": "If the app didn’t open, get it on the App Store, then come back here and tap again. Or join right now in your browser.",
+  "back": "Once the app is installed, come back here and tap “Open in the iPhone app”.",
+  "about": "Yonakama is a little apartment building where a window lights up for everyone who’s awake at night. No sign-up, no chat.",
+  "nobody": "No one there when you arrive? The link may be old. Ask your friend for a new one.",
+  "old": "If the app opens but you’re not in the building, tap “Enter with friends using a passphrase” in the app, choose “{0}” and enter {1}. Once you update the app, links will take you straight in.",
+  "privacy": "Privacy Policy"
+},
+"zh": {
+  "brand": "Yonakama", "n": "哄睡樓", "y": "熬夜樓",
+  "title": "你收到了一份\u200b暗號大樓的邀請",
+  "hand": "輸入暗號，\u200b就能進入\u200b朋友的大樓",
+  "sorry": "無法從連結讀取暗號。請向朋友問那 6 碼，再輸入到這裡。",
+  "pick": "是哪一棟？", "ask": "暗號（6 碼）",
+  "wrong": "請選擇大樓，再輸入 6 碼英文字母或數字。",
+  "word": "暗號",
+  "web": "用瀏覽器馬上進入", "app": "用 iPhone App 打開", "store": "從 App Store 下載（免費）",
+  "stuck": "如果 App 沒有打開，請先從 App Store 下載，再回到這個頁面按一次。用瀏覽器的話，現在就能進去。",
+  "back": "裝好 App 後，請回到這個頁面，按「用 iPhone App 打開」。",
+  "about": "Yonakama 是一座小小的公寓，半夜還醒著的人，窗戶就會亮起燈。不必註冊，也不用聊天。",
+  "nobody": "進去後如果沒看到朋友，連結可能已經舊了，請朋友再傳一個新的。",
+  "old": "如果 App 打開了卻沒有進到大樓，請在 App 點「用暗號和朋友一起進入」，選擇「{0}」，再輸入 {1}。更新 App 之後，點連結就能直接進去。",
+  "privacy": "隱私權政策"
+},
+"ko": {
+  "brand": "Yonakama", "n": "재우기 동", "y": "밤샘 동",
+  "title": "암호로 들어가는 건물에 초대받았어요",
+  "hand": "암호를 입력하고 친구가 있는 건물로",
+  "sorry": "링크에서 암호를 읽지 못했어요. 친구에게 여섯 자리 암호를 물어보고 여기에 입력해 주세요.",
+  "pick": "어느 건물인가요?", "ask": "암호 (6자리)",
+  "wrong": "건물을 고르고 영문과 숫자 여섯 자리를 입력해 주세요.",
+  "word": "암호",
+  "web": "브라우저로 바로 들어가기", "app": "iPhone 앱에서 열기", "store": "App Store에서 받기 (무료)",
+  "stuck": "앱이 열리지 않으면 App Store에서 받은 다음, 이 페이지로 돌아와 다시 눌러 주세요. 브라우저로는 지금 바로 들어갈 수 있어요.",
+  "back": "앱을 설치했으면 이 페이지로 돌아와 ‘iPhone 앱에서 열기’를 눌러 주세요.",
+  "about": "요나카마(Yonakama)는 한밤중에 깨어 있는 사람의 창문에 불이 켜지는 작은 아파트예요. 가입도 채팅도 필요 없어요.",
+  "nobody": "들어갔는데 친구가 없다면 링크가 오래된 것일 수 있어요. 새 링크를 보내 달라고 해 보세요.",
+  "old": "앱이 열렸는데 건물에 들어가지지 않으면, 앱의 ‘암호로 친구와 들어가기’에서 건물(‘{0}’)을 고르고 암호({1})를 입력해 주세요. 앱을 업데이트하면 다음부터는 링크만 눌러도 들어갈 수 있어요.",
+  "privacy": "개인정보 처리방침"
+},
+"zh-Hans": {
+  "brand": "Yonakama", "n": "哄睡楼", "y": "夜猫子楼",
+  "title": "你收到了一份\u200b暗号大楼的邀请",
+  "hand": "输入暗号，\u200b就能进入\u200b朋友的大楼",
+  "sorry": "没能从链接里读取暗号。请向朋友问那 6 位，再输入到这里。",
+  "pick": "是哪一栋？", "ask": "暗号（6 位）",
+  "wrong": "请选择大楼，再输入 6 位英文字母或数字。",
+  "word": "暗号",
+  "web": "用浏览器马上进入", "app": "用 iPhone App 打开", "store": "从 App Store 下载（免费）",
+  "stuck": "如果 App 没有打开，请先从 App Store 下载，再回到这个页面点一次。用浏览器的话，现在就能进去。",
+  "back": "装好 App 后，请回到这个页面，点「用 iPhone App 打开」。",
+  "about": "Yonakama 是一座小小的公寓，半夜还醒着的人，窗户就会亮起灯。不用注册，也不用聊天。",
+  "nobody": "进去后如果没看到朋友，链接可能已经旧了，请朋友再发一个新的。",
+  "old": "如果 App 打开了却没有进到大楼，请在 App 里点「用暗号和朋友一起进入」，选择「{0}」，再输入 {1}。更新 App 之后，点链接就能直接进去。",
+  "privacy": "隐私政策"
+},
+"es": {
+  "brand": "Yonakama", "n": "Edificio Arrullo", "y": "Edificio Noctámbulo",
+  "title": "Te invitaron a un edificio con clave",
+  "hand": "Escribe la clave para entrar al edificio",
+  "sorry": "No pudimos leer la clave del enlace. Pide los 6 caracteres a quien te invitó y escríbelos aquí.",
+  "pick": "¿Qué edificio es?", "ask": "Clave (6 caracteres)",
+  "wrong": "Elige un edificio y escribe las 6 letras o números.",
+  "word": "Clave",
+  "web": "Entrar ya en el navegador", "app": "Abrir en la app para iPhone", "store": "Descargar en el App Store (gratis)",
+  "stuck": "Si la app no se abre, descárgala en el App Store, vuelve a esta página y toca otra vez. O entra ahora mismo en el navegador.",
+  "back": "Cuando la app esté instalada, vuelve a esta página y toca “Abrir en la app para iPhone”.",
+  "about": "Yonakama es un pequeño edificio donde se enciende una ventana por cada persona que sigue despierta de noche. Sin registro ni chat.",
+  "nobody": "¿No hay nadie al entrar? Quizá el enlace sea antiguo. Pide uno nuevo.",
+  "old": "Si la app se abre pero no entras al edificio, toca “Entrar con amistades usando una clave” en la app, elige “{0}” y escribe {1}. Cuando actualices la app, los enlaces te llevarán directo.",
+  "privacy": "Política de privacidad"
+},
+"vi": {
+  "brand": "Yonakama", "n": "Tòa Ru Ngủ", "y": "Tòa Cú Đêm",
+  "title": "Bạn được mời vào một tòa nhà có mật khẩu",
+  "hand": "Nhập mật khẩu để vào tòa nhà của người mời bạn",
+  "sorry": "Không đọc được mật khẩu từ liên kết. Hãy hỏi người mời bạn 6 ký tự đó rồi nhập vào đây.",
+  "pick": "Đó là tòa nào?", "ask": "Mật khẩu (6 ký tự)",
+  "wrong": "Hãy chọn tòa nhà rồi nhập 6 chữ cái hoặc chữ số.",
+  "word": "Mật khẩu",
+  "web": "Vào ngay trên trình duyệt", "app": "Mở trong ứng dụng iPhone", "store": "Tải trên App Store (miễn phí)",
+  "stuck": "Nếu ứng dụng không mở, hãy tải trên App Store rồi quay lại trang này và chạm lần nữa. Hoặc vào ngay trên trình duyệt.",
+  "back": "Cài xong ứng dụng, hãy quay lại trang này và chạm “Mở trong ứng dụng iPhone”.",
+  "about": "Yonakama là một khu nhà nhỏ, nơi ô cửa của những ai còn thức giữa đêm sẽ sáng đèn. Không cần đăng ký, không trò chuyện.",
+  "nobody": "Vào mà không thấy ai? Có thể liên kết đã cũ. Hãy xin một liên kết mới.",
+  "old": "Nếu ứng dụng đã mở mà bạn chưa vào được tòa nhà, hãy chạm “Vào cùng bạn bè bằng mật khẩu” trong ứng dụng, chọn “{0}” rồi nhập {1}. Sau khi cập nhật ứng dụng, bạn chỉ cần chạm vào liên kết là vào được.",
+  "privacy": "Chính sách quyền riêng tư"
+},
+"id": {
+  "brand": "Yonakama", "n": "Gedung Nina Bobo", "y": "Gedung Begadang",
+  "title": "Kamu diundang ke gedung pribadi",
+  "hand": "Masukkan kata rahasia untuk masuk ke gedung temanmu",
+  "sorry": "Kata rahasianya tidak terbaca dari tautan ini. Tanyakan 6 karakternya ke temanmu, lalu masukkan di sini.",
+  "pick": "Gedung yang mana?", "ask": "Kata rahasia (6 karakter)",
+  "wrong": "Pilih gedungnya, lalu masukkan 6 huruf atau angka.",
+  "word": "Kata rahasia",
+  "web": "Masuk sekarang di browser", "app": "Buka di aplikasi iPhone", "store": "Unduh di App Store (gratis)",
+  "stuck": "Kalau aplikasinya tidak terbuka, unduh dulu di App Store, lalu kembali ke halaman ini dan ketuk lagi. Atau masuk sekarang di browser.",
+  "back": "Setelah aplikasinya terpasang, kembali ke halaman ini dan ketuk “Buka di aplikasi iPhone”.",
+  "about": "Yonakama adalah apartemen kecil tempat jendela orang yang masih bangun di tengah malam menyala. Tanpa daftar, tanpa obrolan.",
+  "nobody": "Tidak ada siapa-siapa saat kamu masuk? Mungkin tautannya sudah lama. Minta yang baru ke temanmu.",
+  "old": "Kalau aplikasinya terbuka tetapi kamu belum masuk ke gedungnya, ketuk “Masuk bersama teman dengan kata rahasia” di aplikasi, pilih “{0}”, lalu masukkan {1}. Setelah aplikasinya diperbarui, kamu bisa langsung masuk dari tautan.",
+  "privacy": "Kebijakan Privasi"
+},
+"th": {
+  "brand": "Yonakama", "n": "ตึกกล่อมนอน", "y": "ตึกคนนอนดึก",
+  "title": "คุณได้รับคำเชิญให้เข้าตึกส่วนตัว",
+  "hand": "ใส่รหัสลับเพื่อเข้าไปในตึกของเพื่อน",
+  "sorry": "อ่านรหัสลับจากลิงก์นี้ไม่ได้ ถามรหัส 6 ตัวจากเพื่อน แล้วใส่ตรงนี้",
+  "pick": "ตึกไหน", "ask": "รหัสลับ (6 ตัว)",
+  "wrong": "เลือกตึก แล้วใส่ตัวอักษรหรือตัวเลข 6 ตัว",
+  "word": "รหัสลับ",
+  "web": "เข้าทางเบราว์เซอร์ได้เลย", "app": "เปิดในแอป iPhone", "store": "ดาวน์โหลดจาก App Store (ฟรี)",
+  "stuck": "ถ้าแอปไม่เปิด ให้ดาวน์โหลดจาก App Store แล้วกลับมาที่หน้านี้และแตะอีกครั้ง หรือจะเข้าทางเบราว์เซอร์ตอนนี้เลยก็ได้",
+  "back": "ติดตั้งแอปเสร็จแล้ว กลับมาที่หน้านี้และแตะ “เปิดในแอป iPhone”",
+  "about": "Yonakama คืออพาร์ตเมนต์เล็ก ๆ ที่หน้าต่างของคนที่ยังตื่นอยู่กลางดึกจะมีไฟสว่าง ไม่ต้องสมัคร ไม่ต้องแชต",
+  "nobody": "เข้าไปแล้วไม่เจอเพื่อน ลิงก์อาจเก่าแล้ว ลองขอลิงก์ใหม่จากเพื่อน",
+  "old": "ถ้าแอปเปิดแล้วแต่ยังไม่ได้เข้าตึก ให้แตะ “เข้ากับเพื่อนด้วยรหัสลับ” ในแอป เลือก “{0}” แล้วใส่ {1} เมื่ออัปเดตแอปแล้ว ครั้งต่อไปแตะลิงก์ก็เข้าได้เลย",
+  "privacy": "นโยบายความเป็นส่วนตัว"
+},
+"fr": {
+  "brand": "Yonakama", "n": "Immeuble Berceuse", "y": "Immeuble Noctambule",
+  "title": "On t’invite dans un immeuble privé",
+  "hand": "Saisis le code pour entrer dans l’immeuble",
+  "sorry": "Impossible de lire le code dans ce lien. Demande les 6 caractères à la personne qui t’invite, puis saisis-les ici.",
+  "pick": "Quel immeuble ?", "ask": "Code (6 caractères)",
+  "wrong": "Choisis un immeuble, puis saisis les 6 lettres ou chiffres.",
+  "word": "Code",
+  "web": "Entrer via le navigateur", "app": "Ouvrir dans l’app iPhone", "store": "Télécharger dans l’App Store (gratuit)",
+  "stuck": "Si l’app ne s’ouvre pas, télécharge-la dans l’App Store, puis reviens sur cette page et touche à nouveau le bouton. Ou entre tout de suite dans le navigateur.",
+  "back": "Une fois l’app installée, reviens sur cette page et touche « Ouvrir dans l’app iPhone ».",
+  "about": "Yonakama est un petit immeuble où une fenêtre s’allume pour chaque personne encore debout la nuit. Sans inscription ni discussion.",
+  "nobody": "Personne quand tu entres ? Le lien est peut-être ancien. Demandes-en un nouveau.",
+  "old": "Si l’app s’ouvre sans te faire entrer dans l’immeuble, touche « Entrer avec des amis grâce à un code » dans l’app, choisis « {0} » et saisis {1}. Une fois l’app mise à jour, les liens t’y emmèneront directement.",
+  "privacy": "Politique de confidentialité"
+},
+"de": {
+  "brand": "Yonakama", "n": "Wiegenlied-Haus", "y": "Nachteulen-Haus",
+  "title": "Du bist in ein privates Haus eingeladen",
+  "hand": "Gib das Codewort ein, um ins Haus zu kommen",
+  "sorry": "Das Codewort ließ sich aus diesem Link nicht lesen. Frag nach den 6 Zeichen und gib sie hier ein.",
+  "pick": "Welches Haus?", "ask": "Codewort (6 Zeichen)",
+  "wrong": "Wähl ein Haus und gib die 6 Buchstaben oder Ziffern ein.",
+  "word": "Codewort",
+  "web": "Gleich im Browser reingehen", "app": "In der iPhone-App öffnen", "store": "Im App Store laden (kostenlos)",
+  "stuck": "Öffnet sich die App nicht? Lade sie im App Store, komm dann auf diese Seite zurück und tippe noch einmal. Oder geh gleich im Browser rein.",
+  "back": "Wenn die App installiert ist, komm auf diese Seite zurück und tippe auf „In der iPhone-App öffnen“.",
+  "about": "Yonakama ist ein kleines Wohnhaus, in dem für alle, die nachts wach sind, ein Fenster leuchtet. Ohne Anmeldung, ohne Chat.",
+  "nobody": "Niemand da? Vielleicht ist der Link alt. Frag nach einem neuen.",
+  "old": "Die App öffnet sich, aber du bist nicht im Haus? Tippe in der App auf „Mit Codewort zu Freunden“, wähl „{0}“ und gib {1} ein. Nach dem nächsten App-Update kommst du über den Link direkt rein.",
+  "privacy": "Datenschutzrichtlinie"
+},
+"pt-BR": {
+  "brand": "Yonakama", "n": "Prédio de Ninar", "y": "Prédio Corujão",
+  "title": "Você recebeu um convite para um prédio privado",
+  "hand": "Digite o código para entrar no prédio",
+  "sorry": "Não deu para ler o código deste link. Peça os 6 caracteres a quem te convidou e digite aqui.",
+  "pick": "Qual prédio?", "ask": "Código (6 caracteres)",
+  "wrong": "Escolha um prédio e digite as 6 letras ou números.",
+  "word": "Código",
+  "web": "Entrar agora no navegador", "app": "Abrir no app para iPhone", "store": "Baixar na App Store (grátis)",
+  "stuck": "Se o app não abrir, baixe na App Store, volte para esta página e toque de novo. Ou entre agora mesmo pelo navegador.",
+  "back": "Depois de instalar o app, volte para esta página e toque em “Abrir no app para iPhone”.",
+  "about": "Yonakama é um pequeno prédio onde uma janela se acende para cada pessoa acordada de madrugada. Sem cadastro, sem bate-papo.",
+  "nobody": "Não tem ninguém? Talvez o link seja antigo. Peça um novo.",
+  "old": "Se o app abrir mas você não entrar no prédio, toque em “Entrar com amigos usando um código” no app, escolha “{0}” e digite {1}. Depois de atualizar o app, os links levam você direto.",
+  "privacy": "Política de Privacidade"
+}
+}
+</script>
+<script>
+// 古いアプリ内ブラウザでも動くよう、新しい書き方は使わない
+(function () {
+  var COPY = JSON.parse(document.getElementById('copy').textContent);
+  var KEEP = 'invite'; // 読みこみなおしと「戻る」のために、このタブにだけ残す
+  var iphone = /iPhone|iPod/.test(navigator.userAgent || '');
+  var asked = (/[?&]lang=([\w-]+)/.exec(location.search) || [])[1];
+  var lang = language(asked, navigator.language);
+  var c = COPY[lang];
+  var invite = null; // リンクから読めたとき { room: 'n' | 'y', code: 'ABC234' }
+  var timer = 0;
+  var hidden = 0; // 最後に画面が裏に回った時刻
+
+  function $(id) { return document.getElementById(id); }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  /** アプリ（src/i18n.ts）と同じ決め方 */
+  function language(want, device) {
+    if (want && has(COPY, want)) return want;
+    var tag = String(device || '').toLowerCase().replace(/_/g, '-');
+    var base = tag.split('-')[0];
+    if (/^zh-(hant|tw|hk|mo)/.test(tag)) return 'zh';
+    if (base === 'zh') return 'zh-Hans';
+    if (/^pt-br(-|$)/.test(tag)) return 'pt-BR';
+    return has(COPY, base) ? base : 'en';
+  }
+  /** あいことば：見間違えやすい文字を含む古いものも、6文字ならそのまま使える */
+  function normal(s) {
+    s = s.replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (x) { return String.fromCharCode(x.charCodeAt(0) - 0xfee0); }).replace(/[\s\-‐‑－]/g, '');
+    return /^[A-Za-z0-9]{6}$/.test(s) ? s.toUpperCase() : '';
+  }
+  /** 「#」より後ろ。読めなければ null */
+  function read(hash) {
+    if (hash.length > 500) return null;
+    var s = hash.replace(/^#/, '').replace(/^i=/i, '');
+    try { s = decodeURIComponent(s); } catch (e) { /* そのまま読む */ }
+    s = s.split(/[?&#\s]/)[0].replace(/[/)\]}>」』）＞、。，．,.!！…"'”’]+$/, '');
+    if (s.length > 60) return null;
+    var m = /^([ny])\.(.+)$/i.exec(s);
+    var code = m ? normal(m[2]) : '';
+    return code ? { room: m[1].toLowerCase(), code: code } : null;
+  }
+  function tail(it) { return it.room + '.' + it.code; }
+  function save(v) { try { if (v) sessionStorage.setItem(KEEP, v); else sessionStorage.removeItem(KEEP); } catch (e) { /* 残せないだけ */ } }
+  function kept() { try { return sessionStorage.getItem(KEEP) || ''; } catch (e) { return ''; } }
+
+  function take() {
+    var hash = location.hash;
+    if (hash) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 表示が残るだけ */ }
+      invite = read(hash);
+      save(invite ? tail(invite) : '');
+    } else invite = read(kept());
+    show();
+  }
+  /** いま入る先。手で入れているときは、棟と6文字がそろってから */
+  function target() {
+    if (invite) return invite;
+    var room = $('n').checked ? 'n' : $('y').checked ? 'y' : '';
+    var code = normal($('input').value.slice(0, 40));
+    return room && code ? { room: room, code: code } : null;
+  }
+  function links() {
+    var it = target();
+    $('web').href = '/app/' + (asked && has(COPY, asked) ? '?lang=' + asked : '') + (it ? '#i=' + tail(it) : '');
+    $('app').href = it ? 'yonakama://i/' + tail(it) : 'yonakama://';
+    // 1.5.2 までのアプリは、リンクを受け取れない。手で入れる棟とあいことばを、そのまま書いておく
+    $('old').textContent = it ? c.old.replace('{0}', c[it.room]).replace('{1}', it.code) : '';
+    $('old').hidden = !iphone || !it;
+    return it;
+  }
+  function hint(key) {
+    $('hint').textContent = key ? c[key] : '';
+    // App Store へ行ったあとは、アプリでひらくほうを目立たせる
+    $('app').className = key === 'back' ? 'btn main' : 'btn';
+    $('web').className = key === 'back' ? 'btn' : 'btn main';
+    $('store').className = key === 'stuck' ? 'btn' : 'link';
+  }
+  function show() {
+    var hand = !invite;
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+    document.title = c.brand;
+    ['brand', 'sorry', 'pick', 'ask', 'word', 'web', 'app', 'store', 'about', 'nobody', 'privacy'].forEach(function (k) { $(k).textContent = c[k]; });
+    $('title').textContent = hand ? c.hand : c.title;
+    $('nameN').textContent = c.n;
+    $('nameY').textContent = c.y;
+    if (invite) {
+      $('room').textContent = c[invite.room];
+      $('code').textContent = invite.code;
+      $('code').setAttribute('aria-label', invite.code.split('').join(' '));
+    }
+    $('where').hidden = hand;
+    $('hand').hidden = !hand;
+    $('go').hidden = $('nobody').hidden = false;
+    $('app').hidden = $('store').hidden = !iphone;
+    $('privacy').href = '/privacy.html' + (lang === 'ja' ? '' : '#en');
+    $('wrong').textContent = '';
+    hint('');
+    links();
+  }
+  /** 入る先が決まっていなければ、進まずに伝える */
+  function ready(e) {
+    if (links()) { $('wrong').textContent = ''; return true; }
+    e.preventDefault();
+    $('wrong').textContent = c.wrong;
+    ($('n').checked || $('y').checked ? $('input') : $('n')).focus();
+    return false;
+  }
+
+  $('web').addEventListener('click', ready);
+  $('hand').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (ready(e)) location.href = $('web').href;
+  });
+  $('n').addEventListener('change', links);
+  $('y').addEventListener('change', links);
+  $('input').addEventListener('input', function () {
+    // リンクや招待の文をそのまま貼ったときは、棟もあわせて選ぶ
+    var m = /(?:#(?:i=)?|:\/\/i\/)([ny])\.([a-z0-9]{6})(?![a-z0-9])/i.exec(this.value.slice(0, 1400));
+    if (m) { this.value = m[2].toUpperCase(); $(m[1].toLowerCase()).checked = true; }
+    $('wrong').textContent = '';
+    links();
+  });
+  $('app').addEventListener('click', function (e) {
+    if (!ready(e)) return;
+    // ひらいたら画面が裏に回る。2.5秒たっても表のままなら、ほかの道を伝える（アプリ内ブラウザでは、何も起きないことがある）
+    var pressed = Date.now();
+    hint('');
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (hidden < pressed) hint('stuck'); }, 2500);
+  });
+  $('store').addEventListener('click', function () { clearTimeout(timer); hint('back'); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    hidden = Date.now();
+    if ($('hint').textContent === c.stuck) hint('');
+  });
+  window.addEventListener('hashchange', function () { if (location.hash) take(); });
+  take();
+})();
+</script>
+</body>
+</html>
