@@ -1,0 +1,127 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1020;
+  --ink: #f8eddb;
+  --light: #f4c671;
+  --dim: #cac5d8;
+  --moon: #ffedbe;
+  --plum: #27213f;
+  font: 100%/1.6 ui-rounded, "Hiragino Maru Gothic ProN", "PingFang TC", "Apple SD Gothic Neo", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ja) { word-break: auto-phrase; }
+body { margin: 0; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, .lead, .care, .go p { text-wrap: balance; }
+img { display: block; max-width: 100%; height: auto; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+a { color: inherit; text-underline-offset: .22em; }
+button { cursor: pointer; background: none; border: 0; padding: 0; color: inherit; font: inherit; }
+a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--moon); outline-offset: 4px; border-radius: 18px; }
+.mast, .call, main > section, .go.last, footer { width: min(100% - 32px, 560px); margin-inline: auto; }
+
+.mast { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: max(8px, env(safe-area-inset-top)) 0 4px; }
+.brand { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: 1.12rem; font-weight: 750; text-decoration: none; white-space: nowrap; }
+.brand img { width: 32px; height: 32px; border-radius: 26%; }
+.languages { position: relative; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.languages summary { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
+.languages nav { position: absolute; right: 0; top: 100%; max-height: 65vh; overflow-y: auto; padding: 8px; border-radius: 19px; background: #22213c; box-shadow: 0 10px 34px #05081888; }
+.languages a { display: flex; align-items: center; min-height: 46px; min-width: 148px; padding: 0 20px; border-radius: 14px; text-decoration: none; }
+.languages a[aria-current], .languages a:hover { color: var(--light); background: #34304c; }
+
+.call { display: grid; gap: 14px; text-align: center; padding-block: 8px 44px; }
+h1 { color: var(--moon); font-size: clamp(1.5rem, 7.4vw, 2.5rem); font-weight: 770; line-height: 1.24; letter-spacing: -.02em; }
+.lead { margin-top: 8px; line-height: 1.55; }
+/* 窓辺：カーテンの向こうが夜。動物が窓のふちにすわっている。動物ごとボタン。
+   鳴らすと札の文が長くなるので、そのぶんの高さをはじめから取っておく（下の文を動かさない） */
+.stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: end; min-height: 326px; padding: 44px 9px 9px; border-radius: 26px; overflow: hidden; background: #181439 url("stage.jpg") 50% 0 / 100% auto no-repeat; }
+.stage::after { content: ""; position: absolute; inset: auto 0 0; height: 104px; background: #3a2c50; border-top: 6px solid #64507a; }
+.one { position: relative; z-index: 1; display: grid; justify-items: center; }
+.one img { width: min(94%, 210px); margin-bottom: -9px; transition: filter .5s; transform-origin: 50% 100%; }
+.plate { display: grid; align-content: center; width: calc(100% - 10px); min-height: 78px; padding: 8px 6px; border-radius: 20px; background: #171529; line-height: 1.35; overflow-wrap: anywhere; }
+.plate b { color: var(--moon); font-size: 1.22rem; }
+.do { color: var(--dim); font-size: .95rem; text-wrap: balance; }
+.one[aria-pressed=true] .plate { background: var(--light); }
+.one[aria-pressed=true] .plate :is(b, .do) { color: #241b33; }
+.on .one[aria-pressed=false] img { filter: brightness(.5) saturate(.8); }
+.one[aria-pressed=true] img { animation: breathe 2.6s ease-in-out infinite; }
+.word { position: absolute; top: -44px; padding: 4px 16px; border-radius: 17px; background: #fff3d9; color: #2a2040; font-size: 1.1rem; font-weight: 800; opacity: 0; }
+.word::after { content: ""; position: absolute; left: 50%; bottom: -7px; border: 8px solid transparent; border-top-color: #fff3d9; border-bottom: 0; transform: translateX(-50%); }
+.one[aria-pressed=true] .word { animation: say 2.6s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scaleY(1.025) scaleX(.99); } }
+@keyframes say { 0%, 100% { opacity: 0; transform: translateY(7px); } 25%, 75% { opacity: 1; transform: none; } }
+
+.under { display: grid; gap: 12px; justify-items: center; }
+.care { color: var(--ink); font-size: 1rem; line-height: 1.55; }
+.state:empty { display: none; }
+.state { color: var(--light); }
+.go { display: grid; gap: 4px; width: 100%; max-width: 390px; margin-inline: auto; text-align: center; }
+.go a { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 18px; border-radius: 28px; font-weight: 700; }
+.store { background: var(--light); color: #1a1428; font-size: 1.1rem; text-decoration: none; }
+.store:hover { background: var(--moon); }
+.web:not(.store) { color: var(--ink); }
+.go p { color: var(--dim); font-size: .95rem; }
+
+main > section:not(.call) { padding-block: 34px; }
+h2 { color: var(--moon); font-size: 1.3rem; line-height: 1.42; }
+section p { margin-top: 10px; line-height: 1.75; }
+.check { padding-inline: 20px; border-radius: 26px; background: #171a30; }
+.check ul { display: grid; gap: 9px; margin: 12px 0 30px; }
+.check li { position: relative; padding-left: 30px; }
+/* 窓に灯りがついた印 */
+.check li::before { content: ""; position: absolute; left: 0; top: .34em; width: 15px; height: 17px; border-radius: 5px 5px 2px 2px; background: var(--light); box-shadow: inset 0 0 0 2px #6b5130; }
+.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 18px; text-align: center; line-height: 1.35; }
+.four img { width: min(100%, 118px); margin: 0 auto 6px; }
+.four b { display: block; font-size: .98rem; overflow-wrap: anywhere; }
+.alone img { width: 100%; border-radius: 22px; }
+.alone small { display: block; margin-top: 6px; color: var(--dim); font-size: .82rem; text-align: right; }
+.alone h2 { margin-top: 12px; }
+.faq details { border-bottom: 1px solid #ffffff1c; }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 60px; padding: 10px 0; font-weight: 650; }
+.faq summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 5px 5px 0; border: solid var(--light); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.faq details[open] summary::after { transform: rotate(225deg); margin-bottom: -5px; }
+.faq details p { margin: 0 0 18px; color: var(--dim); }
+.go.last { padding-block: 10px 40px; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; padding-block: 18px max(env(safe-area-inset-bottom), 28px); color: var(--dim); font-size: .95rem; }
+footer p { width: 100%; }
+footer a { display: inline-flex; align-items: center; min-height: 46px; }
+
+@media (max-width: 350px) {
+  .brand { font-size: 1rem; gap: 7px; }
+  .languages summary { font-size: .92rem; gap: 6px; }
+  .four { grid-template-columns: 1fr 1fr; }
+  .plate b { font-size: 1.08rem; }
+}
+@media (max-width: 860px) and (max-height: 740px) {
+  .call { gap: 10px; padding-top: 2px; }
+  .stage { min-height: 300px; }
+  .one img { width: min(80%, 158px); }
+  .plate { min-height: 66px; }
+  .stage::after { height: 92px; }
+}
+@media (min-width: 500px) {
+  .stage { min-height: 352px; }
+}
+@media (min-width: 860px) {
+  .mast, .call { width: min(100% - 64px, 1040px); }
+  .call { grid-template-columns: 1fr minmax(0, 520px); grid-template-areas: "say stage" "under stage"; gap: 22px 64px; align-items: start; text-align: left; padding-block: 48px 72px; }
+  .say { grid-area: say; align-self: end; }
+  .stage { grid-area: stage; min-height: 400px; }
+  .under { grid-area: under; justify-items: start; gap: 18px; }
+  h1 { font-size: 3rem; line-height: 1.16; }
+  .lead { margin-top: 16px; font-size: 1.2rem; }
+  .under .go { margin: 6px 0 0; }
+  .word { top: -48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .one[aria-pressed=true] img { animation: none; }
+  .one[aria-pressed=true] .word { animation: none; opacity: 1; }
+}
