@@ -24,16 +24,16 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yonakama">
-<meta property="og:title" content="지금 아기가 울고 있나요? 쉬 소리 여기 있어요">
+<meta property="og:title" content="아기가 울음을 그치지 않는 밤에">
 <meta property="og:description" content="신생아 쉬닥하다 지쳤다면, 교대할 시간이에요. 부엉이가 ‘쉬이이’, 고양이가 ‘토닥토닥’. 누르면 이 페이지에서 바로 소리가 나요. 무료이고, 가입도 필요 없어요. 소리는 작게, 휴대폰은 아기에게서 2m쯤 떨어진 곳에 두세요.">
 <meta property="og:url" content="https://yonakama.jp/ko/hush/">
 <meta property="og:image" content="https://yonakama.jp/hush/cover-ko.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/hush/style.css?v=237e4709b941">
-<script type="application/json" id="words">{"play":"소리 틀기","playing":"재생 중이에요. 누르면 멈춰요.","swap":"안 통하면 {0}로 교대","again":"통신 상태를 확인하고 다시 시도해 주세요.","brand":"Yonakama","names":{"owl":"부엉이","cat":"고양이"},"sounds":{"owl":"쉬이이","cat":"토닥토닥"}}</script>
-<script defer src="/hush/play.js?v=237e4709b941"></script>
+<link rel="stylesheet" href="/hush/style.css?v=92c19f7d80e2">
+<script type="application/json" id="words">{"play":"눌러서 재생","playing":"눌러서 정지","swap":"{0} 소리 듣기","again":"통신 상태를 확인하고 다시 시도해 주세요.","brand":"Yonakama","names":{"owl":"부엉이","cat":"고양이"},"sounds":{"owl":"쉬이이","cat":"토닥토닥"}}</script>
+<script defer src="/hush/play.js?v=92c19f7d80e2"></script>
 </head>
 <body>
 <header class="mast">
@@ -49,33 +49,34 @@
 <main>
   <section class="call">
     <div class="say">
-      <h1>지금 아기가 울고 있나요? 쉬 소리 여기 있어요</h1>
-      <p class="lead">‘쉬이이’ 하다 목이 쉬었다면, 잠깐 쉬어요. 이제 부엉이가 ‘쉬이이’, 고양이가 ‘토닥토닥’ 할 차례예요. 누르면 바로 소리가 나요. 무료이고, 가입도 필요 없어요.</p>
+      <h1>아기가 울음을 그치지 않는 밤에</h1>
+      <p class="lead">동물을 누르면 소리가 나요. 가입 없이 무료로 이용할 수 있어요.</p>
     </div>
     <div class="stage">
       <button class="one" type="button" data-sound="shush" data-id="owl" aria-pressed="false" aria-label="부엉이: 쉬이이">
         <span class="word" aria-hidden="true">쉬—</span>
         <img src="/hush/owl.webp" width="440" height="440" alt="" fetchpriority="high">
-        <span class="plate"><b>쉬이이</b><span class="do">소리 틀기</span></span>
+        <span class="plate"><b>쉬이이</b><span class="do">눌러서 재생</span></span>
       </button>
       <button class="one" type="button" data-sound="pat" data-id="cat" aria-pressed="false" aria-label="고양이: 토닥토닥">
         <span class="word" aria-hidden="true">토닥토닥</span>
         <img src="/hush/cat.webp" width="440" height="440" alt="" fetchpriority="high">
-        <span class="plate"><b>토닥토닥</b><span class="do">소리 틀기</span></span>
+        <span class="plate"><b>토닥토닥</b><span class="do">눌러서 재생</span></span>
       </button>
     </div>
     <div class="under">
       <p class="care">소리는 작게, 휴대폰은 아기에게서 2m쯤 떨어진 곳에 두세요. 아기가 진정되면 꺼 주세요.</p>
       <p class="state" role="status"></p>
       <div class="go">
-        <a class="web store" href="/app/?lang=ko">웹에서 바로 시작하기</a>
-        <p>앱에서도 부엉이와 고양이는 무료예요. 시간제한도 없어요.</p>
+        <p class="try">다른 소리 4가지도 1분씩 들어 볼 수 있어요.</p>
+        <a class="web store" href="/app/?lang=ko">웹에서 Yonakama 열기</a>
+
       </div>
     </div>
   </section>
 
   <section class="check">
-    <h2>소리를 틀기 전에, 한번 살펴봐요</h2>
+    <h2>아기가 왜 울까요?</h2>
     <ul>
       <li>배고프진 않은지, 트림은 했는지</li>
       <li>기저귀를 갈 때가 되진 않았는지</li>
@@ -88,9 +89,9 @@
   </section>
 
   <section class="more">
-    <h2>앱에는 친구가 넷 더 있어요</h2>
+    <h2>다른 소리도 들어 보세요</h2>
     <ul class="four"><li><img src="/hush/raccoon.webp" width="240" height="240" alt="" loading="lazy"><b>너구리</b>드라이어</li><li><img src="/hush/bat.webp" width="240" height="240" alt="" loading="lazy"><b>박쥐</b>환풍기</li><li><img src="/hush/fox.webp" width="240" height="240" alt="" loading="lazy"><b>여우</b>밤 드라이브</li><li><img src="/hush/hedgehog.webp" width="240" height="240" alt="" loading="lazy"><b>고슴도치</b>바스락</li></ul>
-    <p>너구리의 ‘드라이어’, 박쥐의 ‘환풍기’, 여우의 ‘밤 드라이브’, 고슴도치의 ‘바스락’. Yonakama+(선택 구독) 소리예요. 구독하지 않아도 1분씩 들어 볼 수 있어요.</p>
+    <p>이 네 가지 소리는 Yonakama+ 구독 시 이용할 수 있어요. 구독하지 않아도 1분씩 들어 볼 수 있어요.</p>
     <p>아기가 진정됐을 때 앱에서 ‘울음이 그쳤어요’를 누르면, 그 친구가 1승을 챙겨요. 며칠 지나면 우리 집 에이스가 보일 거예요.</p>
   </section>
 
@@ -109,7 +110,7 @@
   </section>
 
   <div class="go last">
-    <a class="web store" href="/app/?lang=ko">웹에서 바로 시작하기</a>
+    <a class="web store" href="/app/?lang=ko">웹에서 Yonakama 열기</a>
   </div>
 </main>
 <footer>

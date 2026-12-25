@@ -68,7 +68,24 @@ h1 { color: var(--moon); font-size: clamp(1.5rem, 7.4vw, 2.5rem); font-weight: 7
 .store { background: var(--light); color: #1a1428; font-size: 1.1rem; text-decoration: none; }
 .store:hover { background: var(--moon); }
 .web:not(.store) { color: var(--ink); }
-.go p { color: var(--dim); font-size: .95rem; }
+.go .try { color: var(--moon); font-weight: 700; margin: 6px 0; line-height: 1.5; }
+:lang(ja):is(.lead, .care) { white-space: pre-line; }
+:lang(ja):is(h1, h2, .lead, .care, .try, .do, .check li, .go a) { line-break: strict; word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ja):is(.check p, .more p, .alone p, .faq p) { line-break: strict; text-wrap: pretty; }
+:lang(ja).care { margin-top: 0; }
+:lang(ja).check li { padding-left: 20px; }
+:lang(ja).check li::before { width: 9px; height: 11px; top: .5em; }
+@media (max-width: 374px) {
+  :lang(ja).check { padding-inline: 14px; }
+  .check:lang(ja) h2 { font-size: 1.18rem; }
+}
+@media (max-width: 860px) {
+  :lang(ja).stage { min-height: 0; padding-top: 56px; }
+}
+@media (min-width: 860px) and (max-width: 1040px) {
+  .call:lang(ja) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+  .call:lang(ja) h1 { font-size: 2.5rem; }
+}
 
 main > section:not(.call) { padding-block: 34px; }
 h2 { color: var(--moon); font-size: 1.3rem; line-height: 1.42; }
@@ -80,6 +97,7 @@ section p { margin-top: 10px; line-height: 1.75; }
 .check li::before { content: ""; position: absolute; left: 0; top: .34em; width: 15px; height: 17px; border-radius: 5px 5px 2px 2px; background: var(--light); box-shadow: inset 0 0 0 2px #6b5130; }
 .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 18px; text-align: center; line-height: 1.35; }
 .four img { width: min(100%, 118px); margin: 0 auto 6px; }
+.four li { min-width: 0; overflow-wrap: anywhere; }
 .four b { display: block; font-size: .98rem; overflow-wrap: anywhere; }
 .alone img { width: 100%; border-radius: 22px; }
 .alone small { display: block; margin-top: 6px; color: var(--dim); font-size: .82rem; text-align: right; }
@@ -94,6 +112,9 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; paddi
 footer p { width: 100%; }
 footer a { display: inline-flex; align-items: center; min-height: 46px; }
 
+@media (max-width: 380px) {
+  .four:lang(ja) { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 350px) {
   .brand { font-size: 1rem; gap: 7px; }
   .languages summary { font-size: .92rem; gap: 6px; }
