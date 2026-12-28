@@ -3,6 +3,27 @@
   const words = JSON.parse(document.getElementById('words').textContent);
   const ones = [...document.querySelectorAll('.one')];
   const state = document.querySelector('.state');
+  // iPhone ではストアを先に。それ以外では、このまま使える Web 版を先に置き、読み上げ順もそろえる。
+  if (words.webFirst || !/iPhone|iPod/i.test(navigator.userAgent)) {
+    for (const group of document.querySelectorAll('.go')) {
+      const store = group.querySelector('a.store:not(.web)'), web = group.querySelector('a.web');
+      if (!store || !web) continue;
+      store.className = 'ios';
+      web.classList.add('store');
+      group.insertBefore(web, store);
+    }
+  }
+  // 紹介ページと同じ項目だけを引き継ぐ。合言葉、任意の入力やフラグメントを転送しない。
+  const query = new URLSearchParams(location.search);
+  for (const a of document.querySelectorAll('a.web, .languages a, .example')) {
+    const dest = new URL(a.href);
+    const initial = dest.search;
+    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+      const value = query.get(key);
+      if (value && /^[\p{L}\p{N}._-]{1,72}$/u.test(value)) dest.searchParams.set(key, value);
+    }
+    if (dest.search !== initial) a.href = dest.pathname + dest.search + dest.hash;
+  }
   const made = {};
   let on = null, soft = 0, request = 0;
   const audio = (k) => {
@@ -43,5 +64,6 @@
   }
   for (const b of ones) b.addEventListener('click', () => (on === b.dataset.sound ? stop() : play(b.dataset.sound)));
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  for (const a of document.querySelectorAll('.go a')) a.addEventListener('click', stop);
   addEventListener('pagehide', stop);
 })();

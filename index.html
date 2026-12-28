@@ -13,9 +13,33 @@
 <link rel="alternate" hreflang="fr" href="https://yonakama.jp/fr/">
 <link rel="alternate" hreflang="de" href="https://yonakama.jp/de/">
 <link rel="alternate" hreflang="pt-BR" href="https://yonakama.jp/br/">
+<link rel="alternate" hreflang="ar" href="https://yonakama.jp/ar/">
+<link rel="alternate" hreflang="he" href="https://yonakama.jp/he/">
+<link rel="alternate" hreflang="hi" href="https://yonakama.jp/hi/">
+<link rel="alternate" hreflang="tr" href="https://yonakama.jp/tr/">
+<link rel="alternate" hreflang="ms" href="https://yonakama.jp/ms/">
+<link rel="alternate" hreflang="fil" href="https://yonakama.jp/fil/">
+<link rel="alternate" hreflang="it" href="https://yonakama.jp/it/">
+<link rel="alternate" hreflang="ru" href="https://yonakama.jp/ru/">
+<link rel="alternate" hreflang="uk" href="https://yonakama.jp/uk/">
+<link rel="alternate" hreflang="nb" href="https://yonakama.jp/nb/">
+<link rel="alternate" hreflang="x-default" href="https://yonakama.jp/en/">
 <script>
-const preferred = navigator.language || '';
-const dest = /^zh-(Hans|CN|SG)/i.test(preferred) ? 'cn' : /^pt-BR/i.test(preferred) ? 'br' : /^(de|es|fr|id|th|vi)(-|$)/i.test(preferred) ? preferred.slice(0,2).toLowerCase() : /^ko(?:-|$)/i.test(preferred) ? 'ko' : /^zh-(Hant|TW|HK|MO)/i.test(preferred) ? 'tw' : /^en(?:-|$)/i.test(preferred) ? 'en' : '';
+// yonakama-language-begin
+const preferred = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+const dest = (function landingLanguage(tags, pages) {
+  const available = new Map(Object.entries(pages));
+  for (const tag of tags) {
+    if (typeof tag !== 'string') continue;
+    const name = tag.toLowerCase().replace(/_/g, '-');
+    const base = name.split('-')[0];
+    const code = base === 'zh' ? (/^zh-(hant|tw|hk|mo)/.test(name) ? 'zh-Hant' : 'zh-Hans')
+      : base === 'pt' ? 'pt-BR' : base === 'no' ? 'nb' : base === 'tl' ? 'fil' : base === 'iw' ? 'he' : base;
+    if (available.has(code)) return available.get(code);
+  }
+  return available.get('en') || '';
+})(preferred, {"ja":"","en":"en","ko":"ko","zh-Hant":"tw","zh-Hans":"cn","es":"es","vi":"vi","id":"id","th":"th","fr":"fr","de":"de","pt-BR":"br","ar":"ar","he":"he","hi":"hi","tr":"tr","ms":"ms","fil":"fil","it":"it","ru":"ru","uk":"uk","nb":"nb"});
+// yonakama-language-end
 if (dest && !location.hash && !new URLSearchParams(location.search).has('lang')) location.replace('/'+dest+'/'+location.search);
 </script>
 <meta name="apple-itunes-app" content="app-id=6835479495">
@@ -293,7 +317,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:40px 0 60px}
     <span>iPhoneアプリ・無料</span>
   </div>
 
-  <nav aria-label="言語"><a href="/en/" lang="en">English</a> · <a href="/ko/" lang="ko">한국어</a> · <a href="/tw/" lang="zh-Hant">繁體中文</a> · <a href="/cn/" lang="zh-Hans">简体中文</a> · <a href="/es/" lang="es">Español</a> · <a href="/vi/" lang="vi">Tiếng Việt</a> · <a href="/id/" lang="id">Bahasa Indonesia</a> · <a href="/th/" lang="th">ไทย</a> · <a href="/fr/" lang="fr">Français</a> · <a href="/de/" lang="de">Deutsch</a> · <a href="/br/" lang="pt-BR">Português (Brasil)</a></nav>
+  <nav aria-label="言語"><a href="/en/" lang="en">English</a> · <a href="/ko/" lang="ko">한국어</a> · <a href="/tw/" lang="zh-Hant">繁體中文</a> · <a href="/cn/" lang="zh-Hans">简体中文</a> · <a href="/es/" lang="es">Español</a> · <a href="/vi/" lang="vi">Tiếng Việt</a> · <a href="/id/" lang="id">Bahasa Indonesia</a> · <a href="/th/" lang="th">ไทย</a> · <a href="/fr/" lang="fr">Français</a> · <a href="/de/" lang="de">Deutsch</a> · <a href="/br/" lang="pt-BR">Português (Brasil)</a> · <a href="/ar/" lang="ar">العربية</a> · <a href="/he/" lang="he">עברית</a> · <a href="/hi/" lang="hi">हिन्दी</a> · <a href="/tr/" lang="tr">Türkçe</a> · <a href="/ms/" lang="ms">Bahasa Melayu</a> · <a href="/fil/" lang="fil">Filipino</a> · <a href="/it/" lang="it">Italiano</a> · <a href="/ru/" lang="ru">Русский</a> · <a href="/uk/" lang="uk">Українська</a> · <a href="/nb/" lang="nb">Norsk bokmål</a></nav>
   <div class="hero">
     <div class="deco f1" style="left:-8px;top:0" aria-hidden="true">
       <svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 9.2l-5.2 4.3L17.6 21 12 17l-5.6 4 1.8-7.5L3 9.2l6.6-.6z" fill="#f2c46d" opacity=".85"/></svg>
@@ -314,7 +338,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:40px 0 60px}
         <a class="cta nudge" href="https://apps.apple.com/jp/app/id6835479495">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.9-1.1-3-4.3zM13.9 5.2c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
           App Storeで無料ダウンロード</a>
-        <a class="cta2" href="/app/">ブラウザで使う</a>
+        <a class="cta2" href="/app/?lang=ja">ブラウザで使う</a>
       </div>
       <p class="note">名前やメールの登録はいりません。web版はAndroidやパソコンでも使えます。</p>
     </div>
@@ -457,7 +481,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:40px 0 60px}
     <p class="center reveal d1">記録は、いつものアプリで。夜のさみしさは、よなかまで。</p>
     <div class="ctas reveal d2">
       <a class="cta nudge" href="https://apps.apple.com/jp/app/id6835479495">App Storeで無料ダウンロード</a>
-      <a class="cta2" href="/app/">ブラウザで使う</a>
+      <a class="cta2" href="/app/?lang=ja">ブラウザで使う</a>
     </div>
     <p class="note">web版の記録は、あとからiPhoneアプリに引き継げます。Android版アプリは準備中です。</p>
     <details class="help">

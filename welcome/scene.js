@@ -12,6 +12,16 @@
   const allowed = s => ['open', 'feed', 'study'].includes(s);
   const requested = params.get('scene');
   const button = get('.demo');
+  const web = get('#web');
+  const start = get('#web span');
+  const initialLabel = start.textContent;
+  // 端末の言語で使える場合だけ、iPhoneではストアを先に。未対応ならブラウザで試せることを優先。
+  if (copy.native && /iPhone|iPod/i.test(navigator.userAgent)) {
+    const store = get('.store');
+    web.before(store);
+    web.classList.remove('primary');
+    store.classList.add('primary');
+  }
   const translation = get('#translation');
   const message = get('#message');
   let example = -1;
@@ -31,6 +41,7 @@
     get('#tool').src = '/welcome/' + ({ open: 'music', study: 'book', feed: 'milk' })[topic] + '.png';
     get('.prompt').textContent = copy.demo;
     button.classList.remove('lit');
+    start.textContent = initialLabel;
     example = -1;
     translation.textContent = '';
     message.textContent = '';
@@ -38,10 +49,10 @@
       option.setAttribute('aria-pressed', String(option.dataset.scene === topic));
     }
     // SNSから開いた人が別の過ごし方を選んだときも、流入元そのものは付け替えない。
-    for (const a of all('#web, .again, .languages a:not([lang="ja"])')) {
+    for (const a of all('#web, .again, .sounds, .languages a:not([lang="ja"])')) {
       const url = new URL(a.pathname, location.origin);
       if (a.id === 'web' || a.classList.contains('again')) url.searchParams.set('lang', lang);
-      if (topic !== 'open' || organic) url.searchParams.set('scene', topic);
+      if (!a.classList.contains('sounds') && (topic !== 'open' || organic)) url.searchParams.set('scene', topic);
       for (const [key, value] of safe) url.searchParams.set(key, value);
       a.href = url.href;
     }
@@ -60,6 +71,13 @@
     translation.textContent = caption;
     message.lang = locale;
     message.textContent = cheer;
+    // 見本を押したら次の行動を示す。入室と「おつかれ」の送信には本人の操作が必要。
+    start.textContent = copy.choose;
+    for (const a of [web, get('.again')]) {
+      const url = new URL(a.href);
+      url.searchParams.set('via', 'demo');
+      a.href = url.href;
+    }
     get('.prompt').textContent = copy.demo.split(' · ')[0] + ' · ' + copy.replay + ' ›';
   });
   document.addEventListener('click', e => {

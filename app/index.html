@@ -2,35 +2,57 @@
 <html lang="en">
   <head><meta name="description" content="夜中の授乳や寝かしつけ。同じ時間に起きている人の窓に、明かりがつく。チャットなし・匿名・無料。"><meta property="og:title" content="よなかま｜夜の団地で、灯りをともそう"><meta property="og:description" content="夜中の授乳や寝かしつけ。同じ時間に起きている人の窓に、明かりがつく。チャットなし・匿名・無料。"><meta property="og:image" content="https://yonakama.jp/og.jpg"><meta property="og:url" content="https://yonakama.jp/app/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><link rel="manifest" href="/app/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="よなかま"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-itunes-app" content="app-id=6835479495">
     <meta charset="utf-8" />
-    
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>よなかま</title>
-    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
-      /* These styles make the body full-height */
-      html,
-      body {
-        height: 100%;
-      }
-      /* These styles disable body scrolling if you are using <ScrollView> */
-      body {
-        overflow: hidden;
-      }
-      /* These styles make the root element full-height */
-      #root {
-        display: flex;
-        height: 100%;
-        flex: 1;
-      }
+      html, body { height: 100%; margin: 0; background: #0d1020; color: #e8e4d8; }
+      body { overflow: hidden; }
+      #root { display: flex; flex: 1; height: 100%; }
+      /* 最初のファイルの到着前にも、部屋をまぶしくしない。 */
+      .opening { margin: auto; text-align: center; font: 600 18px system-ui, sans-serif; }
+      .opening::before { content: ""; display: block; width: 15px; height: 18px; margin: 0 auto 36px;
+        transform: translateX(-9px); background: #f2c46d; border-radius: 2px;
+        box-shadow: 18px 0 #f5e9c4, 0 21px #e6b96c, 18px 21px #f2c46d; }
+      .opening button { visibility: hidden; margin-top: 12px; font: inherit; background: none; color: #f5e9c4;
+        border: 1px solid #b9adbd; border-radius: 24px; padding: 12px 20px; min-height: 48px;
+        animation: slow-start 0s 9s forwards; }
+      @keyframes slow-start { to { visibility: visible; } }
     </style>
   <meta name="theme-color" content="#0d1020">
 <link rel="icon" href="/app/favicon.ico"/></head>
-
   <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript> よなかまを使うには、JavaScriptをオンにしてください。 </noscript>
-    <!-- The root element for your Expo app. -->
-    <div id="root"></div>
-  <script src="/app/_expo/static/js/web/index-0c9026af7407a4892471bf192db4d185.js" defer></script>
+    <noscript>JavaScript is required to open Yonakama. よなかまを使うには、JavaScriptをオンにしてください。</noscript>
+    <div id="root"><div class="opening">
+      <div role="status" id="starting">Yonakama</div>
+      <button type="button" onclick="location.reload()">Reload</button>
+    </div></div>
+    <script>
+      // 通信が遅いときも、最初のファイルを待たずに本人の言葉で再試行できるようにする。
+      (() => {
+        const reload = new Map(Object.entries({
+          ja: '再読み込み', en: 'Reload', ko: '새로고침', zh: '重新載入', 'zh-Hans': '重新加载',
+          es: 'Volver a cargar', vi: 'Tải lại', id: 'Muat ulang', th: 'โหลดใหม่', fr: 'Actualiser',
+          de: 'Neu laden', 'pt-BR': 'Recarregar', ar: 'إعادة التحميل', he: 'טעינה מחדש',
+          hi: 'फिर से लोड करें', tr: 'Yeniden yükle', ms: 'Muat semula', fil: 'I-load muli',
+          it: 'Ricarica', ru: 'Обновить', uk: 'Оновити', nb: 'Last inn på nytt'
+        }));
+        let saved;
+        try { saved = localStorage.getItem('yonakama.lang'); } catch {}
+        const requested = new URLSearchParams(location.search).get('lang');
+        const devices = (navigator.languages?.length ? navigator.languages : [navigator.language]).map(tag => {
+          const name = tag.toLowerCase().replace(/_/g, '-');
+          const base = name.split('-')[0];
+          if (base === 'zh') return /^zh-(hant|tw|hk|mo)/.test(name) ? 'zh' : 'zh-Hans';
+          return ({pt:'pt-BR', no:'nb', tl:'fil', iw:'he'})[base] || base;
+        });
+        const lang = [saved, requested, ...devices, 'en'].find(code => reload.has(code));
+        const opening = document.querySelector('.opening');
+        opening.lang = lang === 'zh' ? 'zh-Hant' : lang;
+        opening.dir = lang === 'ar' || lang === 'he' ? 'rtl' : 'ltr';
+        document.title = document.getElementById('starting').textContent = lang === 'ja' ? 'よなかま' : 'Yonakama';
+        opening.querySelector('button').textContent = reload.get(lang);
+      })();
+    </script>
+  <script src="/app/_expo/static/js/web/index-9e9e55d3ae7b767f13c9c5f68f0f71f8.js" defer></script>
 </body>
 </html>
