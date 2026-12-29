@@ -1,5 +1,102 @@
 [
   {
+    "id": "2026-12-30-window-book",
+    "date": "2026-12-30",
+    "title": "図鑑に「窓の絵本」ができました",
+    "body": "一度でも棟に入っていれば、最初の絵が開きます。あなたの動物が主役の絵はがきを作れます。名前は入りません。\n\niPhoneで見つからないときは、App Storeでよなかまを更新して、アプリを開き直してください。",
+    "url": "https://apps.apple.com/app/id6835479495",
+    "en": {
+      "title": "Find Window stories in your Collection",
+      "body": "Your first night with a light on unlocks a picture. Turn it into a postcard with your animal. Your name stays off the card.\n\nCan’t find it on iPhone? Update Yonakama in the App Store, then reopen the app."
+    },
+    "translations": {
+      "en": {
+        "title": "Find Window stories in your Collection",
+        "body": "Your first night with a light on unlocks a picture. Turn it into a postcard with your animal. Your name stays off the card.\n\nCan’t find it on iPhone? Update Yonakama in the App Store, then reopen the app."
+      },
+      "zh": {
+        "title": "在「圖鑑」裡翻開「窗邊繪本」",
+        "body": "只要點過一晚的燈，就能解鎖第一幅畫。你可以用自己的動物把畫做成明信片，上面不會顯示你的暱稱。\n\niPhone 上還沒看到嗎？請到 App Store 更新 Yonakama，再重新開啟。"
+      },
+      "ko": {
+        "title": "도감에 ‘창가 그림책’이 생겼어요",
+        "body": "하룻밤이라도 불을 켰다면 첫 그림을 볼 수 있어요. 내 동물이 나오는 엽서로 만들어 보세요. 별명은 들어가지 않아요.\n\niPhone에서 보이지 않으면 App Store에서 Yonakama를 업데이트하고 다시 열어 주세요."
+      },
+      "zh-Hans": {
+        "title": "在「图鉴」里翻开「窗边绘本」",
+        "body": "只要点过一晚的灯，就能解锁第一幅画。你可以用自己的动物把画做成明信片，上面不会显示你的昵称。\n\niPhone 上还没看到？请在 App Store 更新 Yonakama，然后重新打开。"
+      },
+      "es": {
+        "title": "Cuentos de ventana ya está en Colección",
+        "body": "La primera noche que enciendes tu luz se desbloquea una ilustración. Puedes hacer una postal con tu animal, sin que aparezca tu nombre.\n\nSi no la ves en el iPhone, actualiza Yonakama en el App Store y vuelve a abrir la app."
+      },
+      "vi": {
+        "title": "Mở Tranh bên cửa sổ trong Bộ sưu tập",
+        "body": "Chỉ cần thắp đèn một đêm là bạn sẽ mở được bức tranh đầu tiên. Bạn có thể tạo bưu thiếp có con vật của mình mà không hiện biệt danh.\n\nNếu chưa thấy trên iPhone, hãy cập nhật Yonakama trong App Store rồi mở lại ứng dụng."
+      },
+      "th": {
+        "title": "เปิดนิทานริมหน้าต่างในสมุดสะสม",
+        "body": "แค่เปิดไฟในคืนแรกก็จะได้ภาพแรกแล้ว ลองทำโปสการ์ดที่มีสัตว์ของคุณดูนะ ชื่อเล่นของคุณจะไม่ปรากฏบนการ์ด\n\nหากยังไม่เห็นบน iPhone ให้อัปเดต Yonakama ใน App Store แล้วเปิดแอปอีกครั้ง"
+      },
+      "fr": {
+        "title": "Découvrez « Histoires à la fenêtre » dans Collection",
+        "body": "Dès la première nuit où vous allumez votre lumière, une illustration se dévoile. Faites-en une carte postale avec votre animal. Votre pseudo n’y figurera pas.\n\nVous ne la voyez pas sur iPhone ? Mettez Yonakama à jour dans l’App Store et rouvrez l’app."
+      },
+      "de": {
+        "title": "Fenstergeschichten in deiner Sammlung",
+        "body": "In der ersten Nacht mit Licht im Fenster erscheint dein erstes Bild. Gestalte daraus eine Postkarte mit deinem Tier. Dein Spitzname bleibt privat.\n\nNoch nicht auf dem iPhone zu sehen? Aktualisiere Yonakama im App Store und öffne die App erneut."
+      },
+      "pt-BR": {
+        "title": "Histórias na janela chegou à Coleção",
+        "body": "Na primeira noite em que você acende a luz, uma ilustração é liberada. Transforme a imagem em um cartão-postal com seu bichinho. Seu apelido não aparece no cartão.\n\nAinda não viu no iPhone? Atualize o Yonakama na App Store e abra o app de novo."
+      },
+      "ar": {
+        "title": "افتح «حكايات النافذة» في «المجموعة»",
+        "body": "تظهر أول صورة في أول ليلة تضيء فيها نافذتك. يمكنك تحويلها إلى بطاقة بريدية يظهر فيها حيوانك من دون اسمك المستعار.\n\nإذا لم تجدها على iPhone، فحدّث Yonakama من App Store ثم افتح التطبيق من جديد."
+      },
+      "he": {
+        "title": "סיפורים בחלון מחכים לך באוסף",
+        "body": "כבר בלילה הראשון שבו האור בחלון נדלק, התמונה הראשונה נפתחת. אפשר להכין ממנה גלויה עם החיה שלך. הכינוי שלך לא יופיע בגלויה.\n\nעדיין לא רואים אותה ב־iPhone? כדאי לעדכן את Yonakama ב־App Store ולפתוח את היישום מחדש."
+      },
+      "hi": {
+        "title": "संग्रह में देखें खिड़की की कहानियाँ",
+        "body": "जिस रात आप पहली बार अपनी खिड़की की बत्ती जलाते हैं, उसी रात पहली तस्वीर खुल जाती है। इससे अपने जानवर वाला पोस्टकार्ड बनाएँ। आपका उपनाम उस पर नहीं दिखेगा।\n\niPhone पर नहीं दिख रहा है? App Store में Yonakama अपडेट करें और ऐप फिर से खोलें।"
+      },
+      "tr": {
+        "title": "Koleksiyon’da Pencere masalları",
+        "body": "Işığını yaktığın ilk gece ilk resim açılır. Hayvanının yer aldığı bir kartpostal yapabilirsin. Takma adın kartta görünmez.\n\niPhone’da göremiyorsan App Store’dan Yonakama’yı güncelleyip uygulamayı yeniden aç."
+      },
+      "ms": {
+        "title": "Buka Cerita di jendela dalam Koleksi",
+        "body": "Gambar pertama tersedia pada malam pertama anda menyalakan lampu. Jadikannya poskad dengan haiwan anda. Nama panggilan anda tidak akan tertera pada poskad.\n\nBelum nampak pada iPhone? Kemas kini Yonakama di App Store dan buka semula aplikasi."
+      },
+      "fil": {
+        "title": "Mga kuwento sa bintana sa Koleksiyon",
+        "body": "Sa unang gabing magsindi ka ng ilaw, makikita mo na ang unang larawan. Puwede mo itong gawing postcard kasama ang hayop mo. Hindi lalabas sa postcard ang palayaw mo.\n\nHindi mo pa makita sa iPhone? I-update ang Yonakama sa App Store at buksan ulit ang app."
+      },
+      "it": {
+        "title": "Storie alla finestra nella tua Collezione",
+        "body": "La prima sera in cui accendi la luce si sblocca un’illustrazione. Puoi trasformarla in una cartolina con il tuo animale. Il tuo soprannome non comparirà sulla cartolina.\n\nNon la vedi su iPhone? Aggiorna Yonakama sull’App Store e riapri l’app."
+      },
+      "ru": {
+        "title": "«Истории у окна» в разделе «Коллекция»",
+        "body": "Первая картинка откроется в ту ночь, когда вы впервые зажжёте свет. Сделайте из неё открытку со своим зверьком. Вашего имени на ней не будет.\n\nНе видите картинку на iPhone? Обновите Yonakama в App Store и откройте приложение снова."
+      },
+      "uk": {
+        "title": "«Історії біля вікна» в розділі «Колекція»",
+        "body": "Перша ілюстрація відкриється тієї ночі, коли ви вперше ввімкнете світло. З неї можна зробити листівку зі своєю тваринкою. Вашого імені на ній не буде.\n\nНе бачите її на iPhone? Оновіть Yonakama в App Store і знову відкрийте застосунок."
+      },
+      "nb": {
+        "title": "Åpne Historier i vinduet under Samling",
+        "body": "Det første bildet låses opp den første natten du tenner lyset. Lag et postkort med dyret ditt. Kallenavnet ditt vises ikke på kortet.\n\nFinner du det ikke på iPhone? Oppdater Yonakama i App Store og åpne appen på nytt."
+      },
+      "id": {
+        "title": "Buka Kisah di jendela di Koleksi",
+        "body": "Gambar pertama terbuka pada malam pertama kamu menyalakan lampu. Buat kartu pos dengan hewanmu. Nama panggilanmu tidak akan muncul di kartu.\n\nBelum terlihat di iPhone? Perbarui Yonakama di App Store, lalu buka kembali aplikasinya."
+      }
+    }
+  },
+  {
     "id": "2026-12-16-v1-5",
     "date": "2026-12-16",
     "title": "1.5を公開しました：灯り番、ご当地の切手、新しい部屋の画面",
