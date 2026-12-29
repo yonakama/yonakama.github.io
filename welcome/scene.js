@@ -15,8 +15,11 @@
   const web = get('#web');
   const start = get('#web span');
   const initialLabel = start.textContent;
-  // 端末の言語で使える場合だけ、iPhoneではストアを先に。未対応ならブラウザで試せることを優先。
-  if (copy.native && /iPhone|iPod/i.test(navigator.userAgent)) {
+  // 台湾・韓国の授乳中の人への募集は、インストール不要でそのまま試せる入口。ほかの流入元は従来どおり。
+  const webInvite = (lang === 'zh' && source === 'org_x_tw_feed') || (lang === 'ko' && source === 'org_x_kr_feed');
+  if (webInvite && copy.webFeed) {
+    web.after(get('.free'));
+  } else if (copy.native && /iPhone|iPod/i.test(navigator.userAgent)) {
     const store = get('.store');
     web.before(store);
     web.classList.remove('primary');
@@ -41,7 +44,11 @@
     get('#tool').src = '/welcome/' + ({ open: 'music', study: 'book', feed: 'milk' })[topic] + '.png';
     get('.prompt').textContent = copy.demo;
     button.classList.remove('lit');
-    start.textContent = initialLabel;
+    start.textContent = webInvite && copy.webFeed && topic === 'feed' ? copy.webFeed : initialLabel;
+    if (webInvite && copy.webFeed && topic === 'feed') {
+      get('#extra').textContent = copy.trialHeading;
+      get('#detail').textContent = copy.feedback;
+    }
     example = -1;
     translation.textContent = '';
     message.textContent = '';
