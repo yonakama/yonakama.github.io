@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+<meta charset="utf-8">
+<title>¿Cómo sería tu habitación? · Yonakama</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Elige un animal, decora tu habitación y pasa un rato aquí. En Recuerdos puedes convertirla en una postal.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yonakama">
+<meta property="og:url" content="https://yonakama.jp/app/card/room/es/">
+<meta property="og:title" content="¿Cómo sería tu habitación? · Yonakama">
+<meta property="og:description" content="Elige un animal, decora tu habitación y pasa un rato aquí. En Recuerdos puedes convertirla en una postal.">
+<meta property="og:image" content="https://yonakama.jp/app/card/room.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El cuarto de un zorro con un telescopio, entre un erizo y un gato">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@yonakamajp">
+<meta name="twitter:image" content="https://yonakama.jp/app/card/room.jpg">
+<meta name="twitter:image:alt" content="El cuarto de un zorro con un telescopio, entre un erizo y un gato">
+<script>try{history.replaceState(null,"","/app/#postcard")}catch{location.replace("/app/#postcard")}</script>
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png"><link rel="manifest" href="/app/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="よなかま"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-itunes-app" content="app-id=6835479495">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    
+    <style id="expo-reset">
+      html, body { height: 100%; margin: 0; background: #0d1020; color: #e8e4d8; }
+      body { overflow: hidden; }
+      #root { display: flex; flex: 1; height: 100%; }
+      /* 最初のファイルの到着前にも、部屋をまぶしくしない。 */
+      .opening { margin: auto; text-align: center; font: 600 18px system-ui, sans-serif; }
+      .opening::before { content: ""; display: block; width: 15px; height: 18px; margin: 0 auto 36px;
+        transform: translateX(-9px); background: #f2c46d; border-radius: 2px;
+        box-shadow: 18px 0 #f5e9c4, 0 21px #e6b96c, 18px 21px #f2c46d; }
+      .opening button { visibility: hidden; margin-top: 12px; font: inherit; background: none; color: #f5e9c4;
+        border: 1px solid #b9adbd; border-radius: 24px; padding: 12px 20px; min-height: 48px;
+        animation: slow-start 0s 9s forwards; }
+      @keyframes slow-start { to { visibility: visible; } }
+    </style>
+  <meta name="theme-color" content="#0d1020">
+<link rel="icon" href="/app/favicon.ico"/><style id="yonakama-zen-maru">/* Zen Maru Gothic: /app/assets/web-fonts/ZenMaruGothic-OFL.txt */@font-face{font-family:ZenMaruGothic_400Regular;font-display:swap;src:url("/app/assets/web-fonts/ZenMaruGothic_400Regular.base.87484b49f8e01c49.woff2") format("woff2"),url("/app/assets/node_modules/@expo-google-fonts/zen-maru-gothic/400Regular/ZenMaruGothic_400Regular.7d2ffbbc81c697cd223084da3e221da0.ttf?v=205a8f7bfd367ae5") format("truetype");unicode-range:U+0000-303F,U+FF00-FFFF}@font-face{font-family:ZenMaruGothic_400Regular;font-display:swap;src:url("/app/assets/web-fonts/ZenMaruGothic_400Regular.jp.db4c6ea70a588b81.woff2") format("woff2"),url("/app/assets/node_modules/@expo-google-fonts/zen-maru-gothic/400Regular/ZenMaruGothic_400Regular.7d2ffbbc81c697cd223084da3e221da0.ttf?v=205a8f7bfd367ae5") format("truetype");unicode-range:U+3040-FEFF,U+10000-10FFFF}@font-face{font-family:ZenMaruGothic_500Medium;font-display:swap;src:url("/app/assets/web-fonts/ZenMaruGothic_500Medium.base.fcf79a5c0192d908.woff2") format("woff2"),url("/app/assets/node_modules/@expo-google-fonts/zen-maru-gothic/500Medium/ZenMaruGothic_500Medium.416b8693a548b04c6868a66340e303ce.ttf?v=08a18fef5655d661") format("truetype");unicode-range:U+0000-303F,U+FF00-FFFF}@font-face{font-family:ZenMaruGothic_500Medium;font-display:swap;src:url("/app/assets/web-fonts/ZenMaruGothic_500Medium.jp.85437f7d3b82b339.woff2") format("woff2"),url("/app/assets/node_modules/@expo-google-fonts/zen-maru-gothic/500Medium/ZenMaruGothic_500Medium.416b8693a548b04c6868a66340e303ce.ttf?v=08a18fef5655d661") format("truetype");unicode-range:U+3040-FEFF,U+10000-10FFFF}@font-face{font-family:ZenMaruGothic_700Bold;font-display:swap;src:url("/app/assets/web-fonts/ZenMaruGothic_700Bold.base.1c2595cbbca0a65c.woff2") format("woff2"),url("/app/assets/node_modules/@expo-google-fonts/zen-maru-gothic/700Bold/ZenMaruGothic_700Bold.9f7ca0ac0401f8135ae3902400717c30.ttf?v=f4fb421904ec2ee1") format("truetype");unicode-range:U+0000-303F,U+FF00-FFFF}@font-face{font-family:ZenMaruGothic_700Bold;font-display:swap;src:url("/app/assets/web-fonts/ZenMaruGothic_700Bold.jp.d795ea354385c327.woff2") format("woff2"),url("/app/assets/node_modules/@expo-google-fonts/zen-maru-gothic/700Bold/ZenMaruGothic_700Bold.9f7ca0ac0401f8135ae3902400717c30.ttf?v=f4fb421904ec2ee1") format("truetype");unicode-range:U+3040-FEFF,U+10000-10FFFF}</style></head>
+  <body>
+    <noscript><a href="/es/">¿Cómo sería tu habitación? · Yonakama</a></noscript>
+    <div id="root"><div class="opening">
+      <div role="status" id="starting">Yonakama</div>
+      <button type="button" onclick="location.reload()">Reload</button>
+    </div></div>
+    <script>
+      // 通信が遅いときも、最初のファイルを待たずに本人の言葉で再試行できるようにする。
+      (() => {
+        const reload = new Map(Object.entries({
+          ja: '再読み込み', en: 'Reload', ko: '새로고침', zh: '重新載入', 'zh-Hans': '重新加载',
+          es: 'Volver a cargar', vi: 'Tải lại', id: 'Muat ulang', th: 'โหลดใหม่', fr: 'Actualiser',
+          de: 'Neu laden', 'pt-BR': 'Recarregar', ar: 'إعادة التحميل', he: 'טעינה מחדש',
+          hi: 'फिर से लोड करें', tr: 'Yeniden yükle', ms: 'Muat semula', fil: 'I-load muli',
+          it: 'Ricarica', ru: 'Обновить', uk: 'Оновити', nb: 'Last inn på nytt'
+        }));
+        let saved;
+        try { saved = localStorage.getItem('yonakama.lang'); } catch {}
+        const requested = new URLSearchParams(location.search).get('lang');
+        const devices = (navigator.languages?.length ? navigator.languages : [navigator.language]).map(tag => {
+          const name = tag.toLowerCase().replace(/_/g, '-');
+          const base = name.split('-')[0];
+          if (base === 'zh') return /^zh-(hant|tw|hk|mo)/.test(name) ? 'zh' : 'zh-Hans';
+          return ({pt:'pt-BR', no:'nb', tl:'fil', iw:'he'})[base] || base;
+        });
+        const lang = [saved, requested, ...devices, 'en'].find(code => reload.has(code));
+        const opening = document.querySelector('.opening');
+        opening.lang = lang === 'zh' ? 'zh-Hant' : lang;
+        opening.dir = lang === 'ar' || lang === 'he' ? 'rtl' : 'ltr';
+        document.title = document.getElementById('starting').textContent = lang === 'ja' ? 'よなかま' : 'Yonakama';
+        opening.querySelector('button').textContent = reload.get(lang);
+      })();
+    </script>
+  <script src="/app/_expo/static/js/web/index-f4c9fcf14f4bb8e07b69cc9b45f7406a.js?v=f4c9fcf1" defer></script>
+</body>
+</html>
