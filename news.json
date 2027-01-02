@@ -1,5 +1,30 @@
 [
   {
+    "id": "release-157",
+    "date": "2027-01-02",
+    "title": "画面を消しても、棟の音が続きます",
+    "body": "iPhoneをロックしても、棟で鳴らした雨音やオルゴールは続きます。試し聴きは止まります。\n\nホーム画面に自分の窓を、ロック画面に音のボタンを置けます（ボタンはiOS 18以降）。子守歌が4曲ふえ、「おつかれ」はあなたの動物が届けに行きます。\n\nApp Storeでよなかまを1.5.7に更新してください。",
+    "url": "https://apps.apple.com/app/id6835479495",
+    "en": {
+      "title": "Screen off, rain still falling",
+      "body": "Lock your iPhone and the sounds you started in a building keep playing. Previews stop.\n\nAdd your window to the Home Screen or a sound button to the Lock Screen (button requires iOS 18 or later). There are four new lullabies, and your animal now delivers your Cheers.\n\nUpdate Yonakama to 1.5.7 in the App Store."
+    },
+    "translations": {
+      "en": {
+        "title": "Screen off, rain still falling",
+        "body": "Lock your iPhone and the sounds you started in a building keep playing. Previews stop.\n\nAdd your window to the Home Screen or a sound button to the Lock Screen (button requires iOS 18 or later). There are four new lullabies, and your animal now delivers your Cheers.\n\nUpdate Yonakama to 1.5.7 in the App Store."
+      },
+      "ko": {
+        "title": "화면을 꺼도 빗소리는 계속 나와요",
+        "body": "건물 안에서 틀어 둔 소리는 iPhone 화면을 꺼도 계속 나와요. 미리 듣기는 멈춰요.\n\n홈 화면에 내 창문을, 잠금 화면에 소리 버튼을 둘 수 있어요. 버튼은 iOS 18부터 쓸 수 있어요. 자장가도 네 곡 늘었고, 이제 응원을 보내면 내 동물이 직접 전하러 가요.\n\nApp Store에서 요나카마를 1.5.7로 업데이트해 주세요."
+      },
+      "zh": {
+        "title": "關掉螢幕，雨聲還在",
+        "body": "在大樓裡播放的聲音，關掉 iPhone 螢幕後也能繼續聽。試聽則會停止。\n\n主畫面可以放上你的窗戶，鎖定畫面也能加上播放聲音的按鈕（按鈕需 iOS 18 以上）。音樂盒多了四首搖籃曲，「辛苦了」也改由你的小動物親自送到對方窗前。\n\n請到 App Store 將 Yonakama 更新至 1.5.7 版。"
+      }
+    }
+  },
+  {
     "id": "2026-12-30-window-book",
     "date": "2026-12-30",
     "title": "図鑑に「窓の絵本」ができました",
