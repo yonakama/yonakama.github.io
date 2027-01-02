@@ -12,6 +12,8 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* ベトナム語の声調記号を母音に重ねて表示する。 */
+#screen-off:lang(vi) { font-family: Arial, sans-serif; }
 :lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
 :lang(ja) { word-break: auto-phrase; }
 body { margin: 0; }

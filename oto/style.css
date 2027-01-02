@@ -57,6 +57,7 @@ h2 { font-size: 1.24rem; margin: 32px 0 12px; }
 #dim { display: flex; align-items: center; justify-content: center; gap: .6em; width: 100%; min-height: 54px; }
 .hint, small { color: var(--sub); font-size: .92rem; line-height: 1.65; }
 .hint { margin-top: 12px; text-wrap: balance; }
+#screen-off { margin-top: 18px; text-align: start; text-wrap: pretty; }
 details, #help { border-block-start: 1px solid var(--line); margin-top: 24px; }
 summary { color: var(--moon); padding: 12px 0; }
 .reading p + p, details p { margin-top: 12px; }
